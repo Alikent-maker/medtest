@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Сессияға дайындық: 349 сұрақ</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2563eb">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="МедТест 349">
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #0d9488;
+      --primary-hover: #0f766e;
+      --primary-soft: #f0fdfa;
+      --primary-border: #99f6e4;
+      --accent: #0284c7;
+      --success: #059669;
+      --success-bg: #ecfdf5;
+      --success-border: #10b981;
+      --danger: #e11d48;
+      --danger-bg: #fff1f2;
+      --danger-border: #f43f5e;
+      --warning: #d97706;
+      --warning-bg: #fffbeb;
+      --shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
+      --radius: 16px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --surface: #111827;
+        --surface-2: #1e293b;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --border: #1e293b;
+        --primary: #14b8a6;
+        --primary-hover: #2dd4bf;
+        --primary-soft: rgba(20, 184, 166, 0.12);
+        --primary-border: rgba(20, 184, 166, 0.35);
+        --success-bg: rgba(16, 185, 129, 0.14);
+        --danger-bg: rgba(244, 63, 94, 0.14);
+        --warning-bg: rgba(217, 119, 6, 0.14);
+        --shadow: 0 8px 28px -4px rgba(0, 0, 0, 0.45);
+      }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(8px);
+    }
+    .header-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: none;
+      border: none;
+      color: inherit;
+      cursor: pointer;
+      text-align: left;
+    }
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .brand-title { font-size: 15px; font-weight: 700; line-height: 1.2; }
+    .brand-sub { font-size: 11px; color: var(--muted); }
+
+    .header-stats { display: flex; align-items: center; gap: 8px; }
+    .score-pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .ghost-btn {
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .ghost-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+    /* Main */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+    }
+    .hidden { display: none !important; }
+    .fade-in { animation: fadeIn 0.25s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    @media (max-width: 600px) {
+      .card { padding: 18px; }
+    }
+
+    /* Home */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .hero-title {
+      font-size: clamp(24px, 4vw, 32px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+    .hero-desc {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 18px;
+      max-width: 640px;
+    }
+    .db-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+    .db-pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .primary-btn {
+      width: 100%;
+      padding: 16px 22px;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 6px 20px -4px rgba(13, 148, 136, 0.45);
+      transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
+    }
+    .primary-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 24px -4px rgba(13, 148, 136, 0.55); }
+    .primary-btn:active { transform: translateY(0); }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin: 22px 0 12px 4px;
+    }
+    .subject-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 640px) {
+      .subject-grid { grid-template-columns: 1fr; }
+    }
+    .subject-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .subject-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .subject-tag {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+    .tag-dm { background: rgba(2, 132, 199, 0.12); color: #0284c7; }
+    .tag-bs { background: rgba(99, 102, 241, 0.12); color: #6366f1; }
+    .tag-ep { background: rgba(16, 185, 129, 0.12); color: #10b981; }
+    .tag-be { background: rgba(245, 158, 11, 0.12); color: #d97706; }
+
+    .subject-name { font-size: 16px; font-weight: 700; margin-top: 2px; }
+    .subject-count {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .subject-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .mini-btn {
+      flex: 1;
+      min-width: 72px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .mini-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    /* Quiz */
+    .quiz-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .quiz-mode { font-weight: 700; color: var(--primary); }
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--border);
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+    .q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .q-subject {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 9px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .q-feedback-badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 9px;
+    }
+    .fb-ok { background: var(--success-bg); color: var(--success); border: 1px solid var(--success-border); }
+    .fb-bad { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger-border); }
+
+    .q-text {
+      font-size: clamp(16px, 2.5vw, 20px);
+      font-weight: 700;
+      line-height: 1.45;
+      margin-bottom: 20px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.4;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .option-btn:not(:disabled):hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .option-btn:disabled { cursor: default; }
+    .option-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-weight: 800;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .option-btn.is-correct {
+      border-color: var(--success-border);
+      background: var(--success-bg);
+      font-weight: 600;
+    }
+    .option-btn.is-correct .option-letter {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+    .option-btn.is-wrong {
+      border-color: var(--danger-border);
+      background: var(--danger-bg);
+    }
+    .option-btn.is-wrong .option-letter {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+    }
+    .option-btn.is-dim { opacity: 0.55; }
+
+    .explain-box {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      font-size: 13px;
+      color: var(--text);
+    }
+    .explain-box strong { color: var(--primary); }
+
+    .quiz-footer {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .hint-text { font-size: 12px; color: var(--muted); }
+    .next-btn {
+      padding: 11px 22px;
+      border-radius: 12px;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .next-btn:hover:not(:disabled) { background: var(--primary-hover); }
+    .next-btn:disabled {
+      background: var(--border);
+      color: var(--muted);
+      cursor: not-allowed;
+    }
+
+    /* Results */
+    .result-hero { text-align: center; }
+    .result-emoji {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 14px;
+      border-radius: 20px;
+      background: var(--primary-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 34px;
+    }
+    .result-title { font-size: 26px; font-weight: 800; margin-bottom: 6px; }
+    .result-msg { color: var(--muted); font-size: 14px; margin-bottom: 22px; }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 440px;
+      margin: 0 auto 24px;
+    }
+    .stat-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 10px;
+    }
+    .stat-val { font-size: 24px; font-weight: 800; }
+    .stat-lbl { font-size: 11px; color: var(--muted); font-weight: 600; }
+    .val-ok { color: var(--success); }
+    .val-bad { color: var(--danger); }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+    .btn-row button {
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: 0.15s;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-warn { background: var(--warning); color: #fff; }
+    .btn-warn:hover { filter: brightness(0.95); }
+    .btn-sec { background: var(--surface-2); color: var(--text); border-color: var(--border) !important; }
+    .btn-sec:hover { border-color: var(--primary) !important; color: var(--primary); }
+
+    .subj-bar-item { margin-bottom: 14px; }
+    .subj-bar-item:last-child { margin-bottom: 0; }
+    .subj-bar-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+    .bar-bg {
+      height: 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .bar-fg { height: 100%; border-radius: 999px; transition: width 0.4s ease; }
+
+    .mistake-item {
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--danger-bg);
+      border: 1px solid rgba(244, 63, 94, 0.28);
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+    .mistake-item:last-child { margin-bottom: 0; }
+    .mistake-meta { font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+    .mistake-q { font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+    .mistake-your { color: var(--danger); margin-bottom: 3px; }
+    .mistake-correct { color: var(--success); }
+
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <button class="brand" onclick="goHome()">
+        <div class="brand-icon">+</div>
+        <div>
+          <div class="brand-title">Сессияға дайындық</div>
+          <div class="brand-sub">4 медициналық пән • 349 сұрақ</div>
+        </div>
+      </button>
+      <div id="headerStats" class="header-stats hidden">
+        <span class="score-pill">Ұпай: <span id="headerScore">0</span></span>
+        <button class="ghost-btn" onclick="goHome()">Басты бет</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HOME SCREEN -->
+    <section id="homeScreen" class="fade-in">
+      <div class="card">
+        <div class="badge">📚 Базада барлығы: 349 сұрақ</div>
+        <h1 class="hero-title">Медициналық сессия тесті</h1>
+        <p class="hero-desc">
+          Төмендегі батырманы басқанда 4 пәннің әрқайсысынан кездейсоқ <strong>10 сұрақтан</strong> (барлығы 40 сұрақ) таңдалады. Сұрақтар мен жауап нұсқалары (A, B, C, D, E) әр жолы қайта араластырылады.
+        </p>
+
+        <div class="db-pills">
+          <span class="db-pill">ДМ: 48</span>
+          <span class="db-pill">Биостат: 100</span>
+          <span class="db-pill">Эпид: 101</span>
+          <span class="db-pill">Биоэтика: 100</span>
+        </div>
+
+        <button class="primary-btn" onclick="startRandom40()">
+          <span>🎲 Бастау (Кездейсоқ 40 сұрақ)</span>
+        </button>
+      </div>
+
+      <div class="section-label">Пән бойынша жеке дайындық</div>
+      <div class="subject-grid">
+        <div class="subject-card">
+          <div class="subject-head">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div class="subject-tag tag-dm">ДМ</div>
+              <div class="subject-name">Дәлелді медицина</div>
+            </div>
+            <span class="subject-count">48 сұрақ</span>
+          </div>
+          <div class="subject-actions">
+            <button class="mini-btn" onclick="startSubject('Дәлелді медицина', 10)">Кездейсоқ 10</button>
+            <button class="mini-btn" onclick="startSubject('Дәлелді медицина', 20)">Кездейсоқ 20</button>
+            <button class="mini-btn" onclick="startSubject('Дәлелді медицина', 0)">Барлығы (48)</button>
+          </div>
+        </div>
+
+        <div class="subject-card">
+          <div class="subject-head">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div class="subject-tag tag-bs">БС</div>
+              <div class="subject-name">Биостатистика</div>
+            </div>
+            <span class="subject-count">100 сұрақ</span>
+          </div>
+          <div class="subject-actions">
+            <button class="mini-btn" onclick="startSubject('Биостатистика', 10)">Кездейсоқ 10</button>
+            <button class="mini-btn" onclick="startSubject('Биостатистика', 20)">Кездейсоқ 20</button>
+            <button class="mini-btn" onclick="startSubject('Биостатистика', 0)">Барлығы (100)</button>
+          </div>
+        </div>
+
+        <div class="subject-card">
+          <div class="subject-head">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div class="subject-tag tag-ep">ЭП</div>
+              <div class="subject-name">Эпидемиология</div>
+            </div>
+            <span class="subject-count">101 сұрақ</span>
+          </div>
+          <div class="subject-actions">
+            <button class="mini-btn" onclick="startSubject('Эпидемиология', 10)">Кездейсоқ 10</button>
+            <button class="mini-btn" onclick="startSubject('Эпидемиология', 20)">Кездейсоқ 20</button>
+            <button class="mini-btn" onclick="startSubject('Эпидемиология', 0)">Барлығы (101)</button>
+          </div>
+        </div>
+
+        <div class="subject-card">
+          <div class="subject-head">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div class="subject-tag tag-be">БЭ</div>
+              <div class="subject-name">Биоэтика</div>
+            </div>
+            <span class="subject-count">100 сұрақ</span>
+          </div>
+          <div class="subject-actions">
+            <button class="mini-btn" onclick="startSubject('Биоэтика', 10)">Кездейсоқ 10</button>
+            <button class="mini-btn" onclick="startSubject('Биоэтика', 20)">Кездейсоқ 20</button>
+            <button class="mini-btn" onclick="startSubject('Биоэтика', 0)">Барлығы (100)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUIZ SCREEN -->
+    <section id="quizScreen" class="hidden fade-in">
+      <div class="quiz-meta">
+        <span id="quizModeBadge" class="quiz-mode"></span>
+        <span>Сұрақ <strong id="currentQuestionNum">1</strong> / <span id="totalQuestionsNum">40</span></span>
+      </div>
+      <div class="progress-track">
+        <div id="progressBar" class="progress-fill" style="width: 0%;"></div>
+      </div>
+
+      <div class="card">
+        <div class="q-header">
+          <span id="questionSubject" class="q-subject"></span>
+          <span id="questionFeedbackBadge" class="q-feedback-badge hidden"></span>
+        </div>
+
+        <div id="questionText" class="q-text"></div>
+        <div id="optionsContainer" class="options-list"></div>
+
+        <div id="explainBox" class="explain-box hidden"></div>
+
+        <div class="quiz-footer">
+          <span class="hint-text">Келесі сұраққа өту үшін <b>Enter</b> пернесін басуға болады</span>
+          <button id="nextBtn" class="next-btn" onclick="nextQuestion()" disabled>Келесі сұрақ →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULT SCREEN -->
+    <section id="resultScreen" class="hidden fade-in">
+      <div class="card result-hero">
+        <div id="resultEmoji" class="result-emoji"></div>
+        <h2 class="result-title">Тест аяқталды!</h2>
+        <p id="resultMessage" class="result-msg"></p>
+
+        <div class="stats-row">
+          <div class="stat-box">
+            <div id="resScore" class="stat-val val-ok">0</div>
+            <div class="stat-lbl">Дұрыс</div>
+          </div>
+          <div class="stat-box">
+            <div id="resWrong" class="stat-val val-bad">0</div>
+            <div class="stat-lbl">Қате</div>
+          </div>
+          <div class="stat-box">
+            <div id="resPercent" class="stat-val">0%</div>
+            <div class="stat-lbl">Нәтиже</div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button id="reviewErrorsBtn" class="btn-warn hidden" onclick="startErrorsQuiz()">Қатемен жұмыс</button>
+          <button class="btn-primary" onclick="startRandom40()">Жаңа кездейсоқ 40 сұрақ</button>
+          <button class="btn-sec" onclick="goHome()">Басты бет</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size:16px;font-weight:700;margin-bottom:14px;">Пәндер бойынша нәтиже</h3>
+        <div id="subjectStatsContainer"></div>
+      </div>
+
+      <div id="mistakesSection" class="card hidden">
+        <h3 style="font-size:16px;font-weight:700;margin-bottom:14px;">Қате жіберілген сұрақтар</h3>
+        <div id="mistakesList"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>Сессияға дайындық: 349 сұрақ • Офлайн жұмыс істейтін бірыңғай файл</footer>
+
+  <script>
+    // =========================================================
+    // 1. ТОЛЫҚ БАЗА: 349 СҰРАҚ
+    // Формат: [id, "Сұрақ", ["Дұрыс жауап", "Қате1", "Қате2", ...], "Қысқаша түсініктеме (міндетті емес)"]
+    // Барлық сұрақта 0-индекс дұрыс жауап; тест кезінде нұсқалар толық араластырылады.
+    // =========================================================
+
+    const SUBJECTS = {
+      'Дәлелді медицина': [
+        [1,"Когорттық зерттеу – бұл...",["Бақылау арқылы зерттеу","Пилоттық (эксперименттік) зерттеу","Сипаттамалық зерттеу","Аналитикалық зерттеу","Медициналық зерттеу"]],
+        [2,"Қатысушылар емдеу және бақылау топтарына кездейсоқ тағайындалған зерттеу қалай аталады?",["Рандомизирленген бақыланатын сынақ","Когортты зерттеу","Істі бақылау (случай-контроль)","Бірнеше жағдайды сипаттау","Ретроспективті зерттеу"]],
+        [3,"Клиникалық зерттеулерде рандомизация не береді?",["2 топтың (араласу және бақылау) айырмашылығының болмауын","2 топ арасындағы елеулі статистикалық айырмашылықты","2 топтағы науқастардың бірдей санын","Топтардағы ерлер мен әйелдердің бірдей санын","Сыртқы факторлардың әрекетін шектеуді"]],
+        [4,"Дұрыс рандомизация әдісін таңдаңыз:",["Кездейсоқ сандар кестесіне сәйкес","Аптаның күні бойынша","Іс нөмірлері бойынша","Пациенттің туған күні бойынша","Бөлме нөмірі бойынша"]],
+        [5,"Плацебо бақылау тобы дегеніміз не?",["Ем қабылдап жүрген топты белсенді заты жоқ бірдей дәрілік форманы алатын топпен салыстыру","Бірдей белсенді заттың басқа дәрілік түрін алатын топпен салыстыру","Басқа фармакологиялық топтың бірдей емдік әсері бар дәрісін алатын топпен салыстыру","Бір препаратты басқа клиникада қабылдайтын топпен салыстыру","Басқа дозада бірдей дәрілік форманы алатын топпен салыстыру"]],
+        [6,"«Қиылысқан зерттеу» термині нені білдіреді?",["Әрбір науқас эксперименттік және бақылау емдерін кезекпен қабылдайды","Науқастар қандай ем қабылдап жатқанын білмейді","Пациенттер де, зерттеушілер де қандай ем қабылдап жатқанын білмейді","Пациенттер жынысы мен жасы сияқты ұқсас сипаттамалармен сәйкестендіріледі","Екі топтың пациенттері әртүрлі емдеуді қатар алды"]],
+        [7,"Аурулардың алдын алу келесі зерттеулермен ең сенімді түрде расталады:",["Рандомизирленген зерттеу","Когорттық зерттеу","Рандомизирленбеген зерттеу","Сипаттама зерттеу","Бірнеше жағдайларды сипаттау"]],
+        [8,"Пневмония кезінде антибиотиктердің әсерін сынаудың дұрыс шынайы нәтижесінің мысалын табыңыз:",["Жұмысқа жарамсыздық мерзімі ұзақтығының қысқаруы","Температураның төмендеуі","Рентгенограммада қабыну ошақтарының азаюы","Қақырық бөлінуінің жақсаруы","Жөтелді азайту"]],
+        [9,"Суррогат зерттеу көрсеткішін белгілеңіз:",["Глюкоза деңгейі","Өлім деңгейі","Мүгедектік","Өмір сапасы","Өмір сүру ұзақтығы"]],
+        [10,"Гипертониялық науқастардан қан қысымын қаншалықты жиі өлшейтіндерін сұрағанда, сіз қандай зерттеу жүргізесіз?",["Көлденең зерттеу","Когортты зерттеу","Рандомизацияланбаған бақыланатын сынақ","Жүйелі шолу","Жағдай сипаттау"]],
+        [11,"Алғашында қандай да бір ортақ белгі бойынша біріктірілген және белгілі бір уақыт аралығында бақыланатын адамдар тобын зерттеу:",["Когортты зерттеу","«Жағдай-бақылау» зерттеуі","Көлденең зерттеу","Рандомизацияланған сынақ","Рандомизацияланбаған зерттеу"]],
+        [12,"Осы нәтиженің дамуына белгілі бір қауіп факторларын анықтау мақсатында емдеудің дамыған және дамымаған нәтижесімен екі топты салыстыру:",["«Жағдай-бақылау» зерттеуі","Көлденең зерттеу","Когорттық зерттеу","Рандомизацияланған сынақ","Бірнеше жағдайды сипаттау"]],
+        [13,"Жағдай-бақылау типіндегі зерттеулерде талдау ... сипатта болады:",["Ретроспективті","Жүйелік емес","Сипаттама","Жүйелі","Салыстырмалы"]],
+        [14,"Когортты зерттеу дегеніміз не?",["Қауіп факторларының әсері мен клиникалық нәтижелер арасындағы байланысты зерттейтін проспективті зерттеу","Клиникалық нәтижелер мен факторлар арасындағы байланысты зерттейтін ретроспективті зерттеу","Қатысушыларды кездейсоқ 2 топқа бөлетін зерттеу","Ұқсас жағдайлардың сериясын талдайтын зерттеу","Препараттың кездейсоқ жанама әсері бақыланатын зерттеу"]],
+        [15,"Аурудың болжамын зерттеу үшін келесі зерттеуді жүргізген жөн:",["Когортты","Көлденең","Бірнеше жағдайлар","Жағдай-бақылау","Сипаттамалық"]],
+        [16,"Рандомизацияланбаған сынақтың анықтамасын беріңіз:",["Қатысушылардың таралуы зерттеушінің еркіне немесе алдын ала жоспарға сәйкес жүреді","Қатысушылардың таралуы науқастың өз еркімен жүреді","Қатысушылардың таралуы кездейсоқ болады","Қатысушылар кездейсоқ сандар кестесінің көмегімен бөлінеді","Қатысушылар арнайы компьютерлік бағдарлама бойынша бөлінеді"]],
+        [17,"Рандомизацияланған бақыланатын сынақтардағы бақылау тобы – бұл:",["Емдеу жүргізілмейтін немесе стандартты/дәстүрлі ем алатын не плацебо алатын топ","Тиімділігі дәлелденген емдеу жүргізілетін топ","«Үлкен» асқынулар байқалатын пациенттер тобы","Ауруханаға қайта жатқызылған пациенттер тобы","Сау пациенттер тобы"]],
+        [18,"Плацебо ... үшін қолданылады:",["Пациенттер қай топқа (негізгі немесе бақылау) жататынын білмеуі","Пациенттер негізгі (емдік) топқа жататынын білмеуі","Пациенттер оларды басқалар сияқты емдейді деп ойлауы","Пациенттер өздерін негізгі топқа жатады деп ойлауы","Пациенттер өздерін бақылау тобына жатады деп ойлауы"]],
+        [19,"«Параллель топтарды салыстыру» термині нені білдіреді?",["Екі топтың пациенттері бір уақытта әртүрлі ем алды","Пациенттер қандай ем қабылдағанын білмеді","Әрбір пациент эксперименттік және бақылау емдерін алды","Пациенттер де, зерттеушілер де емді білмеді","Бірдей сипаттамалары бар пациенттер жасы бойынша жұптарға таңдалды"]],
+        [20,"Емдеудің жаңа әдісінің тиімділігін анықтау үшін келесі зерттеулер жүргізіледі:",["Рандомизацияланған","Когорттық","Көлденең","Жағдай-бақылау","Бірнеше жағдайды сипаттау"]],
+        [21,"Ісікке қарсы препаратты зерттеу кезінде нақты (шынайы) нәтижені атаңыз:",["Бес жылдық өмір сүру","Ісік мөлшерін азайту","Ісік аймағында қан ағымының баяулауы","Метастазды тоқтату","Ісік маркері көрсеткішінің төмендеуі"]],
+        [22,"Туберкулезбен ауыратын науқасты емдеудің суррогат нүктесі қандай?",["Өкпе тінінде антибиотиктің жоғары концентрациясына қол жеткізу","Өкпеден қан кету қаупін азайту","Емдеу (сауығу)","Өлімнің алдын алу","Еңбекке жарамсыздықтың алдын алу"]],
+        [23,"Сіз Қайнар тұрғындары арасында қалқанша безінің қатерлі ісігімен ауыратын адамдардың санын анықтауға шешім қабылдадыңыз. Ең жақсы зерттеу:",["Көлденең зерттеу","Проспективті зерттеу","Когорттық зерттеу","Бақылаумен салыстыру түріндегі зерттеу","Рандомизацияланған бақыланатын араласу"]],
+        [24,"«Жағдай-бақылау» зерттеуі нені зерттейді?",["Аурудың этиологиясын","Аурудың емін","Аурудың патогенезін","Аурудың көрінісін","Аурудың диагностикасын"]],
+        [25,"«Жағдай-бақылау» зерттеуін когорттық зерттеумен салыстырғанда немен ерекшеленеді?",["Ретроспективтілігімен","Бағасының қымбаттылығымен","Үлкен үлгісімен","Нәтиженің пайда болу зерттеуімен","Мүмкіндік қатынасының зерттеуімен"]],
+        [26,"Аурудың болжамы туралы мәселені шешу үшін қандай зерттеу өткізу орынды?",["Когорттық зерттеу","РБЗ (РКИ)","Жағдай-бақылау","Көлденең зерттеу","Жүйелі шолу"]],
+        [27,"ДМ-дағы «Алтын стандарт» деп аталады:",["Рандомизирленген бақыланатын зерттеу","Когорттық зерттеу","Жағдай-бақылау","Жағдайды сипаттау","Ретроспективті зерттеу"]],
+        [28,"ДМ-дағы бақылау тобы – бұл қатысушылар:",["Стандартты (бақылау) ем алады немесе плацебо алады","Зерттеуді бақылайды","Зерттелетін араласуды алмайды, тек плацебо алады","Нәтиженің сандық өңдеуін жүргізеді","Зерттеуге қатыспайтын топ"]],
+        [29,"Плацебо – бұл:",["Әсерін нақты дәрі-дәрмектің әсерімен салыстыру үшін қолданылатын индифферентті зат (процедура)","«Алтын стандарт» препараты, тиімді дәрі","Аурудың клиникалық ерекшеліктері","Топтағы науқастардың салыстырмалы болуы","Жасы, жынысы, нәсілдік байланысы"]],
+        [30,"Бір жақты жасырын клиникалық зерттеу:",["Науқас, зерттеушімен салыстырғанда, қандай ем тағайындалғанын білмейді","Дәрігер де, науқас та қандай ем тағайындалғанын біледі","Дәрігер де, науқас та қандай ем тағайындалғанын білмейді","Дәрігер, науқас, зерттеуші білмейді","Дәрігер, науқас, зерттеуші біледі"]],
+        [31,"Рандомизирленген екі жақты жасырын зерттеу:",["Дәрігер де, науқас та қандай ем қабылдағанын білмейді","Әртүрлі тәсілдермен жүзеге асырылатын емдеудің екі түрі салыстырылады","Науқас та, оның туысы да білмейді","Науқас та, дәрі беретін медбике де білмейді","Нәтижелері сыртқы сарапшылар үшін жабық зерттеу"]],
+        [32,"Мультиорталық рандомизирленген зерттеудің артықшылығы қандай?",["Науқастарды іріктеп алу мен зерттеуді тез аяқтауға көмектеседі","Бағасы тиімді","Фармацевтикалық өндіруші фирмалардың жарнамасы жоқ","Зерттеуге қатысатын науқастардың іріктемесі аз","Қауіп-қатер факторларына әсер ететін науқастар аз"]],
+        [33,"Егер сұрақтың аймағы емдеуге қатысты болса, зерттеудің оңтайлы түрі қандай?",["Рандомизирленген бақылау зерттеуі (РБЗ)","РБЗ – когорттық – жағдай-бақылау","Анықтамалық тестпен салыстыру («алтын стандарт»)","Когорттық – жағдай-бақылау – жағдай сипаттау","Когорттық зерттеу"]],
+        [34,"Қант диабетімен ауыратын науқастарда рамиприлдің тиімділігін зерттеуде суррогат нүктесі:",["Микроальбуминурия деңгейі","Созылмалы бүйрек жеткіліксіздігінің даму мерзімі","Инсульттың жиілігі","Эфферентті емге (гемодиализ) ауысу мерзімі","Өлімнің жиілігі"]],
+        [35,"ӨСОА (ХОБЛ) емдеудегі жаңа бронхолитикалық препараттың тиімділігін зерттегенде клиникалық маңызды нәтиже:",["Асқыну жиілігінің төмендеуі","Пикфлоуметрияда тыныс шығару жылдамдығының ұлғаюы","Тыныс алу қиындауынан тез арылу","Тыныс алудың минуттық көлемінің қалпына келуі","Пикфлоуметрия жылдамдығының қалпына келуі"]],
+        [36,"Егде жастағы ер адамдарда қандағы тестостеронның қалыпты деңгейін білгіңіз келсе, сіз жүргізесіз:",["Көлденең зерттеу","Бақылаумен салыстыру зерттеуі","Когорттық зерттеу","Рандомизирленген бақылау зерттеуі","Жағдай сипаттау зерттеуі"]],
+        [37,"Жағдайды бақылау зерттеулерінде науқастардың топқа негізсіз қосылуы неге әкелуі мүмкін?",["Жүйелі қатенің пайда болуына","Дәрілік заттарды негізсіз тағайындауға","Қосымша тексерулерді негізсіз тағайындауға","Науқастарда асқынулардың пайда болуына","Зерттеу шығындарының өсуіне"]],
+        [38,"Когорттық зерттеудің мақсаты:",["Белгілі бір когорталарда клиникалық нәтижелердің пайда болу жиілігіндегі айырмашылықтарды анықтау","Сирек кездесетін аурулардың пайда болу себебін анықтау","Қолданылатын араласудың артықшылықтары мен кемшіліктерін салыстыру","Популяцияда аурулардың таралуын бағалау","Дәрілік заттардың жанама әсерін сипаттау"]],
+        [39,"Аурудың даму қаупін анықтау үшін зерттеудің келесі дизайны дәлелдірек:",["Когорттық","Рандомизирленген","Рандомизирленген емес","Сипаттау","Жағдайды сипаттау"]],
+        [40,"Рандомизация дегеніміз не?",["Қатысушыларды кездейсоқ 2 топқа (араласу және бақылау) бөлу әдісі","Алынған нәтижелерді компьютерлік статистикалық өңдеу","Ғылыми зерттеулерді жобалау әдістерінің бірі","Әдебиеттерді сыни талдау және жүйелі шолу","Клиникалық эпидемиологиядағы зерттеу әдістері"]],
+        [41,"Тәжірибелі топтың критерилерінің бірін табыңыз:",["Сынақ препаратын алатын салыстыру топтарының бірі","Плацебо алатын салыстыру топтарының бірі","Стандартты ем алатын салыстыру топтарының бірі","Ешқандай ем қабылдамайтын топ","Негізгі терапияны алатын топ"]],
+        [42,"Плацебоның анықтамасын табыңыз:",["Зерттелетін препараттан сыртқы түрі, дәмі, түсі мен иісі бойынша айырмашылығы жоқ, бірақ спецификалық әсері жоқ дәрілік нысан","Биологиялық әсеріне байланысты жағдайды өзгертетін дәрілік форма","Фармакологиялық тобы бойынша ерекшеленетін дәрілік форма","Енгізу жолымен ерекшеленетін дәрілік форма","Биологиялық әсері бойынша ажыратылмайтын дәрілік форма"]],
+        [43,"Араласуды сынау кезінде екі жақты жасырын зерттеу не үшін қажет?",["Емдеу нәтижелерін бағалайтын бақылаушылардың қателіктерін азайту","Емделген және бақыланатын субъектілерді салыстыру","Тәжірибе және бақылау топтарда бірдей белгілерге қол жеткізу","Үлгіні қалыптастырудағы кездейсоқ қатені азайту","Плацебо тиімділігінің төмендеуі"]],
+        [44,"Жаңа емдеу әдісінің тиімділігі мен қауіпсіздігін анықтау үшін жүргізіледі:",["Үлкен үлгідегі рандомизирленген зерттеу","100–200 науқасы бар зерттеу","20–80 адамнан тұратын шағын топтық зерттеу","Маркетингтен кейінгі зерттеу","Жануарларды зерттеу"]],
+        [45,"В-блокаторларды зерттеудегі клиникалық нәтижені тап:",["Миокард инфарктының даму жиілігінің төмендеуі","Эхокардиографияда жүрек қызметінің жақсаруы","Қандағы ферменттердің деңгейі","Артериялық қан қысымының төмендеуі","Қан сарысуындағы холестерин деңгейі"]],
+        [46,"Жұлын грыжасының жаңа емдеу әдісінің суррогат көрсеткіші болып табылады:",["Омыртқааралық жарықтардың (саңылаулардың) ұлғаюы","Арқадағы ауырсынудың азаюы","Қайталау жиілігінің төмендеуі","Еңбекке жарамсыздықтың азаюы","Грыжа бойынша операция жасалған науқастар санының азаюы"]],
+        [47,"Егер сіз катарактаны хирургиялық емдеуге жатқызуға тосқауылдарды зерттегіңіз келсе, сіз жүргізуіңіз керек:",["Көлденең зерттеу","Әлеуметтік зерттеу","Клиникалық аудит","Когорттық зерттеу","Маркетингтік зерттеу"]],
+        [48,"Егер РБЗ жүргізу кезінде топтарда науқастардың жағдайын бағалаудың әртүрлі әдістері қолданылса, бұл әкелуі мүмкін:",["Жүйелі қатеге байланысты нәтижелердің бұрмалануына","Нәтижелердің сенімділігінің артуына","Нәтижелердің ақпараттығының артуына","Зерттеу нәтижелерін қолданудың ұлғаюына","Кездейсоқ қатеге байланысты бұрмалануға"]]
+      ],
+
+      'Биостатистика': [
+        [1,"Облыстағы барлық дәрігерлердің қанындағы холестерин деңгейін бағалау үшін кездейсоқ іріктеліп алынған 150 дәрігер тексерілді. Бұл жиынтық қалай аталады?",["Таңдама (выборка)","Бас жиынтық (популяция)","Бақылау тобы","Вариациялық қатар"]],
+        [2,"Университеттің барлық студенттері арасында темекі шегу жиілігін бағалау үшін тек спорт клубының мүшелері сұралды. Басты кемшілігі:",["Репрезентативті еместігі (іріктеудің жүйелі қателігі)","Таңдама көлемінің тым үлкен болуы","Статистикалық өңдеудің мүмкін еместігі","Сапалық деректердің болмауы"]],
+        [3,"Төмендегі белгілердің қайсысы сапалық деректерге жатады?",["Қан тобы (I, II, III, IV)","Пациенттің дене салмағы (кг)","Қандағы глюкоза деңгейі (ммоль/л)","Систолалық артериялық қысым (мм сын. бағ.)"]],
+        [4,"Төмендегі белгілердің қайсысы дискретті сандық деректер?",["Бір тәуліктегі жүрек ұстамаларының саны","Бой ұзындығы (см)","Дене температурасы (°С)","Қандағы гемоглобин концентрациясы (г/л)"]],
+        [5,"Белгінің мәндері: 3, 6, 8, 11, 17. Медиана неге тең?",["8","6","9","11"],"Өсу ретімен қойғанда ортадағы мән: 8."],
+        [6,"Деректердің шашырауын (вариабельділігін) қандай көрсеткіштер сипаттайды?",["Дисперсия, стандартты ауытқу, құлаш және квартильаралық құлаш","Орташа арифметикалық мән, медиана, мода","Корреляция коэффициенті және р-мәні","Сезімталдық және ерекшелік"]],
+        [7,"Келесі шамалардың модасын тап: X: 3,6; 2,7; 3,6; 5,8; 3,6; 3,6; 1,8; 1,7; 2,4",["3,6","2,7","5,8","1,7"],"Ең жиі кездесетін мән — 3,6 (4 рет)."],
+        [8,"Пациенттердің дене салмағы (кг): 58, 64, 71, 77, 93. Құлаш неге тең?",["35 кг","29 кг","71 кг","13 кг"],"Құлаш = Max − Min = 93 − 58 = 35 кг."],
+        [9,"Холестерин деңгейі үшін Q₁ = 4,2, Q₃ = 6,0 ммоль/л. Квартильаралық құлаш неге тең?",["1,8 ммоль/л","5,1 ммоль/л","10,2 ммоль/л","0,9 ммоль/л"],"IQR = Q₃ − Q₁ = 6,0 − 4,2 = 1,8."],
+        [10,"Қисығы симметриялы және қоңырау тәрізді таралу қалай аталады?",["Қалыпты (Гаусс) таралу","Пуассон таралуы","Экспоненциалды таралу","Бимодальды таралу"]],
+        [11,"Үздіксіз белгінің таралуын көрсету үшін көбіне қандай график қолданылады?",["Гистограмма","Дөңгелек диаграмма","Шашырау диаграммасы","Каплан-Мейер қисығы"]],
+        [12,"150 пациенттің дене салмағы топтастырылды: 50–59 кг (20), 60–69 (45), 70–79 (55), 80–89 (30). Бұл қандай кесте?",["Интервалдық жиіліктер кестесі","Төрт өрісті сәйкестік кестесі","Корреляциялық матрица","Өміршеңдік кестесі"]],
+        [13,"400 пациенттің 60-ында B(III) қан тобы. Салыстырмалы жиілік неге тең?",["0,15 (15%)","0,06 (6%)","0,25 (25%)","0,60 (60%)"],"60 / 400 = 0,15 = 15%."],
+        [14,"Таралудың орта мәні, медианасы және модасы 50-ге тең. Бұл неге нұсқайды?",["Таралудың симметриялы (қалыптыға жақын) екендігіне","Оң жақты асимметрияға","Сол жақты асимметрияға","Деректерде өрескел ауытқулардың бар екендігіне"]],
+        [15,"Қалыпты таралу туралы ҚАТЕ тұжырымды көрсетіңіз:",["Таралу екі шыңды (бимодальды) және айқын асимметриялы болады","Қисығы орта мәнге қатысты симметриялы","Орта мән, медиана және мода өзара тең","Мәндердің шамамен 95%-ы μ ± 2σ аралығында жатады"]],
+        [16,"Қалыпты таралған белгі мәндерінің қандай үлесі μ + 1σ-дан асады?",["Шамамен 16% (15,87%)","Шамамен 2,5%","Шамамен 32%","Шамамен 68%"],"(100% − 68,27%) / 2 ≈ 15,87%."],
+        [17,"Операциядан кейінгі бір жылдық өміршеңдік 0,90-ға тең. Бұл нені білдіреді?",["1 жыл өткен соң пациенттердің 90%-ы тірі қалу ықтималдығына ие","Пациенттердің 90%-ы бірінші жылы қайтыс болды","Пациенттер орта есеппен 0,9 жыл өмір сүреді","Операциялардың 90%-ы сәтсіз аяқталды"]],
+        [18,"Стационардан шығарылғаннан кейін қайталама инфарктқа дейінгі уақыт зерттеледі. Бастапқы оқиға:",["Пациенттің стационардан шығарылу сәті","Қайталама инфаркттың дамуы","Пациенттің туған күні","Бақылаудың аяқталуы"]],
+        [19,"Обырдан болатын өлім зерттеледі. Пациент 10-айда жол-көлік оқиғасынан қаза тапты. Бұл қалай жіктеледі?",["Цензураланған бақылау ретінде","Зерттелетін оқиға (өлім) ретінде","Деректерден толық өшірілетін қате","Бақылау тобының нәтижесі ретінде"]],
+        [20,"Каплан-Мейер әдісі нені ескеруге мүмкіндік береді?",["Цензураланған бақылауларды және бақылау ұзақтығының әртүрлілігін","Тек орташа жасты","Тек қалыпты таралуды","Тек корреляция коэффициентін"]],
+        [21,"Өміршеңдік қисығы S(t) нені көрсетеді?",["t уақытына дейін зерттелетін оқиғасыз қалу ықтималдығын","Уақыт бойынша аурудың жинақталған өлім санын","Пациенттердің жас бойынша таралуын","Дәрі дозасы мен әсері арасындағы байланысты"]],
+        [22,"Егер мүмкіндік қатынасы (OR) 1-ден асса, онда бұл дегеніміз:",["Зерттелетін фактор аурудың даму мүмкіндігін арттырады (қауіп факторы)","Фактор қорғаныш (протективті) әсерге ие","Фактор мен нәтиже арасында байланыс жоқ","Есептеуде қате жіберілген"]],
+        [23,"500 пациенттің 40-ында 3 жыл ішінде инсульт дамыды. 3 жылдағы инсульт тәуекелі:",["0,08 (8%)","0,04 (4%)","0,12 (12%)","0,40 (40%)"],"40 / 500 = 0,08 = 8%."],
+        [24,"Тест 100 науқастың 95-ін дұрыс анықтайды. Бұл көрсеткіш:",["Сезімталдық (95%)","Ерекшелік","Теріс нәтиженің болжамдық құндылығы","Таралушылық"]],
+        [25,"Тесті оң 80 адамның 60-ы шын мәнінде науқас. Қандай көрсеткіш 0,75-ке тең?",["Оң нәтиженің болжамдық құндылығы (PPV)","Сезімталдық","Ерекшелік","Теріс нәтиженің болжамдық құндылығы (NPV)"],"PPV = 60 / 80 = 0,75."],
+        [26,"Тест тексерілген 300 сау адамның 255-інде теріс нәтиже берді. Ерекшелік:",["0,85 (85%)","0,75 (75%)","0,90 (90%)","0,15 (15%)"],"Sp = 255 / 300 = 0,85."],
+        [27,"1 қаңтарда 15 000 адамның 300-і бронх демікпесімен есепте тұр. Бұл қандай көрсеткіш?",["Таралушылық (нүктелік преваленттілік — 2%)","Жылдық сырқаттанушылық (инциденттілік)","Летальдылық","Салыстырмалы тәуекел"],"300 / 15 000 = 0,02 = 2%."],
+        [28,"Бір жылда ауруханаға жатқызылған 400 инфаркт науқасының 32-сі қайтыс болды. 8% көрсеткіші:",["Летальдылық (ауруханалық летальдылық)","Жалпы өлім-жітім","Таралушылық","Сырқаттанушылық"]],
+        [29,"Ерлер мен әйелдердің орташа қысымын салыстырғанда нөлдік жорамал:",["Орташа қан қысымы арасында статистикалық мәнді айырмашылық жоқ (μ₁ = μ₂)","Ерлердің қан қысымы әйелдердікінен жоғары","Ерлер мен әйелдердің қан қысымы өзара ерекшеленеді","Қан қысымы қалыпты таралған"]],
+        [30,"Зерттеу «мәнді» байланыс анықтады, бірақ шын мәнінде байланыс жоқ. Қандай қате?",["І текті қате (α-қате, жалған оң нәтиже)","ІІ текті қате (β-қате, жалған теріс нәтиже)","Өлшеу қатесі","Цензуралау қатесі"]],
+        [31,"1 − β шамасы қалай аталады?",["Статистикалық қуаттылық (критерий қуаты)","Мәнділік деңгейі","Сенім аралығы","І текті қате ықтималдығы"]],
+        [32,"Мәнділік деңгейін 0,05-тен 0,01-ге дейін төмендетсе, І текті қате ықтималдығы:",["Азаяды (5 есе төмендейді)","Артады","Өзгермейді","Нөлге теңеседі"]],
+        [33,"p мәні таңдалған мәнділік деңгейінен кіші (p < α). Қандай шешім қабылданады?",["Нөлдік жорамал (H₀) теріске шығарылады, айырмашылық мәнді","Нөлдік жорамал қабылданады","Зерттеу нәтижесі жарамсыз","Таңдама көлемін азайту керек"]],
+        [34,"Стьюденттің t-критерийі қандай деректерге сәйкес КЕЛМЕЙДІ?",["Айқын асимметриялы, өрескел ауытқулары бар немесе реттік деректерге","Қалыпты таралған үздіксіз сандық деректерге","Дисперсиялары тең екі тәуелсіз топқа","Жұптық қалыпты таралған өлшемдерге"]],
+        [35,"Фишер критерийі: F_эксп = 4,43, F_сыни = 3,24. Қандай жорамал қабылданады?",["Баламалы жорамал (H₁), өйткені F_эксп > F_сыни","Нөлдік жорамал (H₀)","Ешқандай жорамал қабылданбайды","Екі жорамал да қабылданады"]],
+        [36,"Бір пациенттердің сол және оң көзінің көру өткірлігі салыстырылады. Бұл қандай таңдамалар?",["Тәуелді (жұптық) таңдамалар","Тәуелсіз таңдамалар","Кездейсоқ емес бас жиынтық","Асимметриялы таңдамалар"]],
+        [37,"Бір факторлы дисперсиялық талдау (ANOVA):",["Үш немесе одан да көп тәуелсіз топтың орташа мәндерін салыстырады","Тек екі сапалық белгінің байланысын тексереді","Тек өміршеңдік қисықтарын салыстырады","Тек корреляция коэффициентін есептейді"]],
+        [38,"Параметрлік емес критерийлер туралы қай тұжырым дұрыс?",["Қалыпты таралуды талап етпейді, көбіне рангілерге негізделеді","Тек қалыпты таралған деректерде қолданылады","Тек n > 1000 болғанда қолданылады","Олардың р-мәні есептелмейді"]],
+        [39,"Әр топта 8 адам, таралу асимметриялы болуы ықтимал. Қай әдіс сенімдірек?",["Параметрлік емес критерий (Манн-Уитни U-критерийі)","Стьюденттің t-критерийі","Пирсонның корреляциясы","Бір факторлы ANOVA"]],
+        [40,"2, 5, 9, 14 мәндері өсу ретімен рангіленеді. 9 мәні қандай ранг алады?",["3","2","4","9"]],
+        [41,"3, 7, 7, 7, 10 мәндері өсу ретімен рангіленеді. Үш «7» мәні қандай ранг алады?",["3 (2, 3 және 4-орындардың орташа мәні)","2","3,5","4"]],
+        [42,"Me [Q1; Q3] = 12 [9; 16]. Тік жақшада не көрсетілген?",["Бірінші (25%) және үшінші (75%) квартильдер","Ең кіші және ең үлкен мәндер","95% сенім аралығы","Орта мән ± стандартты ауытқу"]],
+        [43,"Пирсонның χ² критерийі қандай міндетке сәйкес келеді?",["Сапалық (категориялық) белгілердің жиіліктерін салыстыруға","Екі топтың орташа мәндерін салыстыруға","Қалыпты таралуды тексеруге","Өміршеңдік медианасын есептеуге"]],
+        [44,"Жас пен систолалық қысым арасындағы байланыстың күші мен бағытын сипаттайды:",["Корреляция коэффициенті (r)","Дисперсия","Медиана","Мода"]],
+        [45,"Корреляция коэффициентінің қандай мәні мүмкін емес?",["+1,25","−0,85","0,00","+0,92"],"Корреляция коэффициенті әрқашан [−1; +1] аралығында жатады."],
+        [46,"Пирсон корреляциясын қай белгілер жұбына қолдану дұрыс?",["Қалыпты таралған екі үздіксіз сандық белгіге (бой мен салмақ)","Жыныс пен қан тобына","Ауру ауырлығы мен тұрғылықты ауданға","Екі бинарлы (иә/жоқ) белгіге"]],
+        [47,"Пирсонның сызықтық корреляциясы ... қолданылады:",["Қалыпты таралған сандық белгілер арасындағы сызықтық байланысты бағалау үшін","Орташа мәндердің айырмашылығын тексеру үшін","Тек номиналды деректер үшін","Тек өміршеңдікті талдау үшін"]],
+        [48,"Пирсон корреляция коэффициенті −1-ге тең. Бұл нені білдіреді?",["Толық (функционалдық) кері (теріс) сызықтық байланыс","Байланыс мүлде жоқ","Толық оң (тура) сызықтық байланыс","Әлсіз оң байланыс"]],
+        [49,"X осінде жас, Y осінде көрсеткіш; нүктелер солдан оңға жоғары көтерілетін түзу бойында тығыз орналасқан:",["Күшті оң (тура) сызықтық байланыс","Күшті теріс (кері) сызықтық байланыс","Байланыс жоқ","Әлсіз теріс байланыс"]],
+        [50,"Пирсон корреляция коэффициенті 0-ге тең. Қорытынды:",["Сызықтық байланыс жоқ (сызықтық емес байланыс болуы мүмкін)","Ешқандай байланыс болуы мүмкін емес","Күшті байланыс бар","Орта мәндері нөлге тең"]],
+        [51,"Төмендегі белгілердің қайсысы реттік?",["Аурудың ауырлық дәрежесі (жеңіл, орташа, ауыр)","Қан тобы","Пациенттің ұлты","Дене салмағы (кг)"]],
+        [52,"80 пациенттегі IgE: мин 10, макс 2000, көпшілігінде 50–150. Ең дұрыс сипаттайтын көрсеткіштер:",["Медиана және квартильаралық құлаш (Me [Q1; Q3])","Орташа арифметикалық мән және SD","Мода және дисперсия","Тек мин және макс мәндер"]],
+        [53,"MS Excel-дің қай функциясы орташа арифметикалық мәнді есептейді?",["СРЗНАЧ (AVERAGE)","МЕДИАНА (MEDIAN)","СТАНДОТКЛОН (STDEV)","СУММ (SUM)"]],
+        [54,"49 пациентте систолалық қысым орта мәні 130, SD = 14 мм сын. бағ. Стандартты қате (SE):",["2 мм сын. бағ.","0,29 мм сын. бағ.","7 мм сын. бағ.","14 мм сын. бағ."],"SE = σ / √n = 14 / √49 = 14 / 7 = 2."],
+        [55,"Клиникалық бағалар (n = 33): x̄ = 3,09; σ = 2,43; Me = 2; Q₁ = 1; Q₃ = 5 (теріс мәндер жоқ). Қорытынды:",["Таралу қалыпты емес, оң жақты асимметриялы","Таралу қалыпты және симметриялы","Таралу сол жақты асимметриялы","Шашырау мүлде жоқ"]],
+        [56,"Орта мән 52, медиана 45, мода 40. Таралу асимметриясы:",["Оң жақты (оң) асимметрия","Сол жақты (теріс) асимметрия","Симметриялы таралу","Анықтау мүмкін емес"],"x̄ > Me > Mo болғанда оң жақты асимметрия."],
+        [57,"Пациент 6-айда бақылаудан шықты. 4-айдағы өміршеңдікті есептегенде ол қалай ескеріледі?",["4-айда тәуекел тобындағы тірі пациент ретінде толық ескеріледі","Басынан бастап алып тасталады","4-айда қайтыс болған деп есептеледі","4-айда цензураланған деп есептеледі"]],
+        [58,"Науқас 7 айдан кейін көшіп кетіп бақылаудан шықты. Каплан-Мейер әдісінде:",["7-айға дейін тәуекел тобында ескеріліп, 7-айда цензураланады","7-айда оқиға (өлім) болды деп тіркеледі","Зерттеуден толықтай жойылады","Басқа пациентпен алмастырылады"]],
+        [59,"Семіздігі бар 200 пациенттің 50-інде диабет дамыды. Диабеттің даму мүмкіндігі (шансы):",["0,33 (50/150)","0,25 (50/200)","0,50","3,00"],"Шанс = 50 / (200 − 50) = 50 / 150 ≈ 0,33."],
+        [60,"Өкпе обыры бар 100 науқас пен обыры жоқ 200 адам іріктеліп, темекі шеккені анықталды. Қай көрсеткіш?",["Мүмкіндіктер қатынасы (OR)","Салыстырмалы тәуекел (RR)","Атрибутивтік тәуекел (AR)","Пирсон корреляциясы"]],
+        [61,"Халқы 80 000 ауданда 400 науқас есепте; бір жылда 200 жаңа жағдай тіркелді. 1000 тұрғынға сырқаттанушылық:",["2,5","5,0","7,5","25,0"],"200 / 80 000 × 1000 = 2,5."],
+        [62,"Темекі шегетін 200 адамның 60-ы, шекпейтін 300 адамның 30-ы ауырды. Атрибутивтік тәуекел (AR):",["0,20 (20%)","0,10 (10%)","0,30 (30%)","3,0"],"AR = (60/200) − (30/300) = 0,30 − 0,10 = 0,20."],
+        [63,"Екі университет студенттерінің орташа бойы салыстырылады. Нөлдік жорамал:",["Орташа бойы арасында статистикалық мәнді айырмашылық жоқ (μ₁ = μ₂)","Бірінші университет студенттері биігірек","Бойы өзара тең емес","Бойы қалыпты таралмаған"]],
+        [64,"α = 0,05 кезінде p = 0,001 алынды. Қорытынды:",["H₀ теріске шығарылады, айырмашылық жоғары мәнділікке ие (p < 0,05)","H₀ қабылданады","Айырмашылық тек кездейсоқ","Деректер жеткіліксіз"]],
+        [65,"28 ер мен 26 әйелдегі креатинин деңгейі салыстырылды (қалыпты таралу, тең дисперсия). Әдіс:",["Тәуелсіз таңдамаларға арналған Стьюденттің t-критерийі","Жұптық Стьюдент t-критерийі","Пирсонның χ²-критерийі","Вилкоксон критерийі"]],
+        [66,"20 пациентте емдеуге дейін және кейін мигрень ұстамалары (асимметриялы таралу). Қай критерий?",["Вилкоксонның таңбалы рангілер критерийі (W)","Жұптық Стьюдент t-критерийі","Манн-Уитни U-критерийі","Краскел-Уоллис критерийі"]],
+        [67,"2×2 кестесінде бір ұяшықтағы күтілетін жиілік 2-ге тең (< 5). Қандай критерий?",["Фишердің дәл критерийі","Қарапайым Пирсон χ²-критерийі","Стьюдент t-критерийі","Спирмен корреляциясы"]],
+        [68,"Жас пен холестерин арасындағы r = 0,38. Байланысты қалай бағалауға болады?",["Орташа (қалыпты) оң (тура) байланыс","Күшті оң байланыс","Орташа теріс байланыс","Функционалдық байланыс"]],
+        [69,"Семіздік дәрежесі (I–III) мен холестерин деңгейі арасындағы байланысты бағалау көрсеткіші:",["Спирменнің рангілік корреляция коэффициенті","Пирсонның сызықтық корреляциясы","Жұптық t-критерий","Каплан-Мейер әдісі"]],
+        [70,"Таралудың асимметрия және эксцесс коэффициенттері нөлге жуық. Бұл нені көрсетеді?",["Қалыпты (Гаусс) таралуға жақын екендігін","Өте асимметриялы екендігін","Барлық дерек нөлге тең","Таңдамада қате бар"]],
+        [71,"А (σ = 5) және Б (σ = 10) қалыпты қисықтарының орта мәндері бірдей. Қайсысы биігірек және тарырақ?",["А қисығы (σ = 5)","Б қисығы (σ = 10)","Екі қисықтың пішіні бірдей","Анықтау мүмкін емес"]],
+        [72,"Каплан-Мейер: 6 ай – 0,90; 12 ай – 0,74; 18 ай – 0,58; 24 ай – 0,49; 36 ай – 0,35. Өміршеңдік медианасы:",["24 ай","12 ай","18 ай","36 ай"],"Өміршеңдік алғаш рет 0,50-ден төмен түскен уақыт — 24 ай."],
+        [73,"Атопиялық дерматиті бар 8 бала мен 9 сау балада IgE (асимметриялы). Қай критерий?",["Манн-Уитнидің U-критерийі","Стьюденттің t-критерийі","Вилкоксон критерийі","Бір факторлы ANOVA"]],
+        [74,"Екі операция әдісінен кейін асқыну үлесі салыстырылды (40 және 45 пациент). Қай критерий?",["Пирсонның χ²-критерийі","Жұптық t-критерий","Пирсон корреляциясы","Бір факторлы ANOVA"]],
+        [75,"Әрқайсысы 20 адамнан тұратын екі тәуелсіз топ. Стьюдент t-критерийінің еркіндік дәрежесі (df):",["38","19","20","40"],"df = n₁ + n₂ − 2 = 20 + 20 − 2 = 38."],
+        [76,"Қорапшалы диаграммада (boxplot) «мұрттардан» тыс жеке нүктелер нені білдіреді?",["Ауытқуларды (выбростар / outliers)","Медиананы","Квартильдерді","Орташа арифметикалық мәнді"]],
+        [77,"6 пациенттің емге дейінгі және кейінгі қысымы (қалыпты таралу). Қай критерий?",["Жұптық Стьюдент t-критерийі","Тәуелсіз t-критерий","Манн-Уитни U-критерийі","Пирсон χ² критерийі"]],
+        [78,"Мүмкіндіктер қатынасы OR = 0,70. Бұны қалай түсіндіру керек?",["Фактор қорғаныш әсерге ие: нәтиже мүмкіндігін ~30%-ға төмендетеді","Мүмкіндікті 70%-ға арттырады","Байланыс жоқ","70% пациент ауырған"]],
+        [79,"r = 0,60, стандартты қатесі m_r = 0,12. Мәнділіктің t-критерийі:",["5,00","0,20","2,50","7,20"],"t = r / m_r = 0,60 / 0,12 = 5,00."],
+        [80,"r = 0,28; t_эксп = 1,35, t_сыни = 2,05. Қандай қорытынды дұрыс?",["Корреляция статистикалық тұрғыдан мәнді емес (t_эксп < t_сыни)","Корреляция статистикалық мәнді","Күшті оң байланыс дәлелденді","Себеп-салдар байланысы дәлелденді"]],
+        [81,"7 жұмысшының еңбекке жарамсыздық күндері: 2, 3, 3, 4, 5, 6, 26. Қай жауап дұрыс?",["Орта мән = 7, медиана = 4; 26 ауытқуы себепті медиана дәлірек","Орта мән = 4, медиана = 7","Мода = 4, медиана = 3","Таралу толық симметриялы"]],
+        [82,"64 пациентте глюкоза орта мәні 120, SD = 16 мг/дл. 95% сенім аралығы:",["116–124 мг/дл","104–136 мг/дл","118–122 мг/дл","88–152 мг/дл"],"120 ± 1,96 × (16 / √64) ≈ 120 ± 4."],
+        [83,"Холестерин орташа деңгейі үшін 95% сенім аралығы 5,1–5,7 ммоль/л. Дұрыс түсіндірме:",["95% сенімділікпен бас жиынтықтың шынайы орта мәні 5,1–5,7 аралығында","Пациенттердің 95%-ында 5,1–5,7 аралығында","Ең кіші мән 5,1, ең үлкені 5,7","Нәтиже 5% қателікпен дұрыс емес"]],
+        [84,"Химиотерапияда өміршеңдік медианасы 24 ай, бақылауда 15 ай (p = 0,01). Қорытынды:",["Химиотерапия тобында өміршеңдік мәнді түрде жоғары (p < 0,05)","Айырмашылық жоқ","Бақылау тобында жоғары","Химиотерапия тиімсіз"]],
+        [85,"Бақылауда 8 пациент. 1-айда 1 қайтыс, 2-айда 1 цензураланды, 4-айда 1 қайтыс. 4-айдағы S(t):",["0,729 (35/48)","0,750","0,625","0,875"],"S(4) = (7/8) × (5/6) = 35/48 ≈ 0,729."],
+        [86,"2×2 кестесі: фактор бар (20 ауру, 13 сау), фактор жоқ (35 ауру, 10 сау). OR есептеңіз:",["0,44","2,28","0,57","1,54"],"OR = (20 × 10) / (13 × 35) = 200 / 455 ≈ 0,44."],
+        [87,"Факторға ұшыраған 150 адамның 45-і, ұшырамаған 250-дің 25-і ауырды. RR және OR:",["RR = 3,0; OR = 3,86","RR = 1,8; OR = 2,5","RR = 3,86; OR = 3,0","RR = 0,33; OR = 0,26"],"RR = 0,30/0,10 = 3,0; OR = (45×225)/(105×25) ≈ 3,86."],
+        [88,"Екі тәуелсіз топ (n=20 әрқайсысы): t = 2,31, df = 38, p = 0,026, t_сыни = 2,02 (α = 0,05). Қорытынды:",["Екі топ арасында статистикалық мәнді айырмашылық бар (p = 0,026 < 0,05)","Айырмашылық мәнді емес","Тест дұрыс таңдалмаған","H₀ қабылданады"]],
+        [89,"15 науқаста жұптық t-тест: t = −3,42, df = 14, p = 0,004, t_сыни = 2,14 (α = 0,05). Қорытынды:",["Емдеуге дейін және кейін мәнді айырмашылық бар (p = 0,004 < 0,05)","t теріс болғандықтан айырмашылық жоқ","H₀ қабылданады","Тәуелсіз тест қолдану керек еді"]],
+        [90,"Екі тәуелсіз топтағы IgE медианасы 85 және 140, Манн-Уитни p = 0,002. Қорытынды:",["Екі топ арасында IgE бойынша мәнді айырмашылық бар (p < 0,05)","Айырмашылық жоқ","IgE қалыпты таралған","Таңдамалар тәуелді"]],
+        [91,"Төрт бөлімшенің пациенттерінде ауру ауырлығы (жеңіл, орташа, ауыр) салыстырылады. Қай критерий?",["Пирсон χ² немесе Краскел-Уоллис критерийі","Стьюдент t-критерийі","Вилкоксон критерийі","Пирсон корреляциясы"]],
+        [92,"1500 адамда r = 0,09, p = 0,0005. Қандай қорытынды дұрыс?",["Статистикалық мәнді, бірақ өте әлсіз және клиникалық маңызы шамалы","Өте күшті байланыс бар","Статистикалық мәнді емес","Есептеуде қате бар"]],
+        [93,"Теледидар уақыты мен ДСИ арасында r = 0,72 (p < 0,001). Дұрыс қорытынды:",["Күшті оң мәнді байланыс, бірақ себеп-салдарды дәлелдемейді","Теледидар семіздіктің тікелей себебі екені дәлелденді","Байланыс әлсіз және кездейсоқ","Кері байланыс бар"]],
+        [94,"Жынысы, семіздік дәрежесі (I–III), дене температурасы (°С), систолалық қысым (мм сын. бағ.) шкалалары:",["Номиналды, реттік, интервалдық, қатынастар шкаласы","Реттік, номиналды, қатынастар, интервалдық","Барлығы сандық шкалада","Номиналды, номиналды, реттік, интервалдық"]],
+        [95,"Ауруханада жату ұзақтығы: орта мән 11,8, медиана 8, мода 6 күн. t-критерий қолдануға бола ма?",["Жоқ, оң асимметриялы; Манн-Уитни қолданған дұрыс","Иә, толық симметриялы","Иә, n = 40 кезінде маңызды емес","Жоқ, тек χ² қолдану керек"]],
+        [96,"Екпе алғандарда тұмау 5%, алмағандарда 12%. Салыстырмалы тәуекел (RR):",["0,42","2,40","0,07","0,58"],"RR = 5% / 12% ≈ 0,42."],
+        [97,"RR = 1,45 (95% СА 1,10–1,91), α = 0,05. Осыған р-ның қай мәні сәйкес келеді?",["p < 0,05 (95% СА 1-ді қамтымайды)","p > 0,05","p = 1,00","p = 0,50"]],
+        [98,"Операциядан кейінгі асқынулар: А әдісі 12/150, В әдісі 25/140. Нөлдік жорамал:",["Асқыну жиіліктері арасында мәнді айырмашылық жоқ (p_A = p_B)","В әдісінде асқыну жиілігі жоғары","А әдісі қауіпсізірек","Орташа операция ұзақтығы бірдей"]],
+        [99,"Есептелген χ² = 4,80; сыни χ² = 3,841. Қандай қорытынды дұрыс?",["Ерлер мен әйелдер арасында гипертония жиілігінде мәнді айырмашылық бар","Айырмашылық мәнді емес","H₀ қабылданады","Әйелдерде жиірек кездеседі"]],
+        [100,"r = 0,80, таңдама көлемі n = 11. Корреляция коэффициентінің стандартты қатесі (m_r):",["0,20","0,04","0,36","0,40"],"m_r = √[(1 − 0,80²)/(11 − 2)] = √(0,36/9) = 0,20."]
+      ],
+
+      'Эпидемиология': [
+        [1,"Эпидемиологияның негізгі пәні болып табылады:",["Халық арасындағы сырқаттанушылық (аурулардың пайда болу және таралу заңдылықтары)","Жеке науқастың организміндегі патологиялық үдерістер","Микроорганизмдердің морфологиялық құрылымы","Дәрілік препараттардың фармакокинетикасы"]],
+        [2,"Адам патологияларын зерттейтін эпидемиологиялық тәсіл қарастырады:",["Аурулардың пайда болуы мен таралуын популяциялық деңгейде зерттеуді","Патологияны тек жасушалық және молекулалық деңгейде зерттеуді","Тек жеке клиникалық жағдайларды сипаттауды","Тек зертханалық жануарлардағы эксперименттерді"]],
+        [3,"Эпидемиялық процесс туралы ілімнің негізін қалаушы:",["Лев Васильевич Громашевский","Луи Пастер","Роберт Кох","Эдвард Дженнер"]],
+        [4,"Эпидемиялық процестің дамуының қажетті шарты:",["Инфекция көзі, берілу механизмі және қабылдағыш организмнің өзара әрекеттесуі","Тек қоршаған ортада микроорганизмнің болуы","Тек халық тығыздығының жоғары болуы","Тек климаттық жағдайлардың өзгеруі"]],
+        [5,"Инфекциялық аурулардың экологиялық жіктелуі (антропоноздар, зооноздар, сапроноздар) неге байланысты?",["Қоздырғыштың табиғи тіршілік ету ортасына (резервуарына)","Аурудың клиникалық ауырлығына","Инкубациялық кезеңнің ұзақтығына","Науқастардың жас ерекшелігіне"]],
+        [6,"Эпидемиялық процестің бірінші звеносы болып табылады:",["Инфекция көзі (қоздырғыш резервуары)","Қоздырғыштың берілу механизмі","Қабылдағыш организм","Әлеуметтік және табиғи факторлар"]],
+        [7,"Эпидемиялық процестің звенолары:",["Инфекция көзі, берілу механизмі, қабылдағыш организм","Аурухана, емхана, зертхана","Вакцинация, дезинфекция, карантин","Этиология, патогенез, клиника"]],
+        [8,"Қоздырғыш резервуары жануар және қабылдағыш организм адам болатын аурулар:",["Зооноздар","Антропоноздар","Сапроноздар","Ятрогенді инфекциялар"]],
+        [9,"Қоздырғыш резервуары адам болатын жұқпалы аурулар:",["Антропоноздар","Зооноздар","Сапроноздар","Эндемиялық аурулар"]],
+        [10,"Сапроноздарда қоздырғыш резервуары болып табылады:",["Сыртқы ортаның абиотикалық объектілері (топырақ, су)","Ауру адам","Үй және жабайы жануарлар","Қансорғыш жәндіктер"]],
+        [11,"Сапроноздың қоздырғышы болып табылады:",["Легионелла / Сіреспе таяқшасы","Қызылша вирусы","АИТВ вирусы","Құтыру вирусы"]],
+        [12,"Инфекция көздері дегеніміз:",["Қоздырғыштың табиғи тіршілік ету, көбею және жиналу орны болатын объект","Қоздырғышты тасымалдайтын су мен тағам","Тек медициналық құрал-жабдықтар","Иммунитеті төмен адамдар тобы"]],
+        [13,"Эпидемиология ғылым ретінде зерттейді:",["Жұқпалы және жұқпалы емес аурулардың пайда болу, таралу заңдылықтары мен алдын алуын","Тек аса қауіпті жұқпалы аурулардың емін","Тек дәріханалардың жұмыс тәртібін","Тек жасушаішілік метаболизмді"]],
+        [14,"«Спорадикалық сырқаттанушылық» мынаны білдіреді:",["Белгілі бір аумаққа тән, өзара байланысы жоқ жекелеген ауру жағдайлары","Бірнеше құрлықты қамтитын жаппай таралу","Бір ұжымда қысқа мерзімде көп адамның ауруы","Сырттан әкелінген жаңа ауру"]],
+        [15,"Сырқаттанушылықтың эпидемиялық түрі – бұл:",["Ауру деңгейінің әдеттегі (спорадикалық) деңгейден айтарлықтай асып түсуі","Бір ғана адамның ауыруы","Аурудың толығымен жойылуы","Тек жануарлар арасындағы ауру"]],
+        [16,"Инфекциялық процестің көріністері – бұл:",["Манифестті ауру, жасырын (инаппарантты) түрі және тасымалдаушылық","Эпидемия, пандемия, эндемия","Дезинфекция, дезинсекция, дератизация","Ауа-тамшылы, трансмиссивті, жанасу жолдары"]],
+        [17,"Эпидемиялық процестің «өршуі» мынаған байланысты:",["Шектеулі аумақта ортақ көзбен байланысты ауру жағдайларының қысқа мерзімде күрт көбеюі","Бүкіл әлемде аурудың таралуы","Жыл сайынғы қалыпты сырқаттанушылық","Жекелеген байланыссыз жағдайлар"]],
+        [18,"Экзотикалық инфекция – бұл:",["Берілген аумаққа тән емес, басқа елдерден сырттан әкелінген жұқпалы ауру","Берілген аумақта тұрақты кездесетін ауру","Аурухана ішінде пайда болатын инфекция","Тек балалар арасында кездесетін ауру"]],
+        [19,"«Эндемия» термині мынаны білдіреді:",["Белгілі бір географиялық аумақта аурудың тұрақты түрде тіркелуі","Аурудың бірнеше елдерге таралуы","Аурудың сырттан әкелінуі","Қысқа мерзімде күрт өршуі"]],
+        [20,"Клиникалық эпидемиология:",["Дәл клиникалық болжам үшін эпидемиологиялық және статистикалық әдістерді қолданатын ғылым","Тек жұқпалы аурулардың карантинін ұйымдастыру","Тек зертханалық микробиология бөлімі","Дәрілік заттарды өндіру технологиясы"]],
+        [21,"Клиникалық эпидемиологияның мақсаты:",["Жүйелі және кездейсоқ қателіктерді азайту арқылы негізделген клиникалық шешімдер қабылдау","Тек жаңа вакциналарды ойлап табу","Ауруханалардың қаржылық есебін жүргізу","Тек өлім-жітім статистикасын жинау"]],
+        [22,"Клиникалық эпидемиология мақсатының бір құрамдас бөлігі:",["Диагностика, емдеу және алдын алу әдістерінің тиімділігі мен қауіпсіздігін объективті бағалау","Ғылыми дәлелдерді елемей, тек жеке тәжірибеге сүйену","Пациенттерді емдеуден бас тарту","Тек жануарларға тәжірибе жүргізу"]],
+        [23,"Клиникалық эпидемиологияның негізгі ережелерінің бірі:",["Клиникалық шешімдер ғылыми дәлелденген деректерге негізделіп, қателіктер ескерілуі тиіс","Барлық науқастарда ауру нәтижесі 100% болжамды","Статистикалық әдістер клиникада қажет емес","Бір науқастың нәтижесі бүкіл популяцияға таралады"]],
+        [24,"Клиникалық сұрақтардың негізгі категорияларына мыналар жатады:",["Норма/патология, диагностика, жиілік, қауіп факторлары, болжам, емдеу, алдын алу және құны","Тек қаржыландыру және кадр мәселелері","Тек анатомиялық құрылыс","Тек заңнамалық актілер"]],
+        [25,"Клиникалық эпидемиологияның принциптері:",["Клиникалық маңызды нәтижелерді бағалау, ғылыми дәлелдерге сүйену, қателіктерді бақылау","Тек интуиция мен дәстүрге сүйену","Бақылау тобын қолданбау","Тек зертханалық көрсеткіштермен шектелу"]],
+        [26,"Сандық тәсіл арқылы көрсетілген клиникалық нәтижелерді көрсетіңіз:",["Өлім-жітім жиілігі, сауығу пайызы, өмір сүру ұзақтығы, қайталану жиілігі (5 D)","«Науқас өзін жақсы сезінеді» деген пікір","Дәрігердің болжамды ойы","Аурухана ғимаратының ауданы"]],
+        [27,"Дәлелдемелі медицина – бұл:",["Нақты пациентті емдеуде ең үздік қолжетімді ғылыми дәлелдерді саналы және негізделген қолдану","Тек дәрігердің жеке тәжірибесіне негізделген ем","Тек халықтық медицина әдістері","Фармацевтикалық жарнамаға сүйену"]],
+        [28,"«Ғылыми-дәлелдемелі медицина» термині мына жылы ұсынылды:",["1990 жылы","1947 жылы","1964 жылы","2010 жылы"]],
+        [29,"«Дәлелдемелі медицина» терминін ұсынған:",["Гордон Гайатт (МакМастер университеті)","Гиппократ","Роберт Кох","Илья Мечников"]],
+        [30,"Скринингтік зерттеулердің түсініктемесі:",["Сырттай дені сау адамдар арасында ауруды ерте анықтау үшін жүргізілетін жаппай тексеру","Ауыр халдегі науқастарға шұғыл ота жасау","Патологоанатомиялық тексеру","Жаңа дәріні зертханада сынау"]],
+        [31,"Инфекция экзотикалық болып мынадай жағдайда саналады:",["Берілген аумаққа тән болмаса және басқа аумақтан әкелінсе","Осы өңірде жыл сайын тұрақты тіркелсе","Ауа-тамшылы жолмен таралса","Қоздырғышы бактерия болса"]],
+        [32,"Эпидемиялық процестің негізгі компоненттері:",["Инфекция көзі, берілу механизмі, қабылдағыш организм","Климат, топырақ, өсімдіктер","Дәрігер, медбике, пациент","Вакцина, сарысу, антибиотик"]],
+        [33,"Клиникалық эпидемиология – бұл:",["Популяциялық зерттеулерге сүйеніп нақты пациентке диагностика, емдеу, болжам жасайтын ғылым","Тек карантиндік шараларды зерттейтін ғылым","Хирургиялық аурулар бөлімі","Медициналық сақтандыру жүйесі"]],
+        [34,"Аэрогенді тасымалдау механизмін жүзеге асыру жолы:",["Ауа-тамшылы және ауа-шаңды жолдар","Су және тағам арқылы","Қансорғыш жәндіктер арқылы","Парентералды жол арқылы"]],
+        [35,"Трансмиссивті берілу механизмі кезінде қоздырғыштардың таралуы:",["Қансорғыш буынаяқты тасымалдаушылар (маса, кене, бит, бүрге) арқылы","Жөтелгенде және түшкіргенде ауа арқылы","Ластанған тағам мен су арқылы","Тұрмыстық заттар арқылы"]],
+        [36,"Ауа-тамшылы инфекциялардың берілу факторлары:",["Ауа, сілекей мен шырыш тамшылары (аэрозоль)","Топырақ пен ластанған су","Қан мен оның препараттары","Масалар мен кенелер"]],
+        [37,"Мынадай жағдайда инфекция экзотикалық деп саналады:",["Ол осы аумақта табиғи түрде кездеспей, басқа елдерден әкелінсе","Белгілі бір маусымда қайталанса","Балалар бақшасында өршісе","Су арқылы таралса"]],
+        [38,"Эпидемиология ауруларды қай деңгейде зерттейді?",["Популяциялық (халықтық) деңгейде","Жасушалық деңгейде","Ағзалық деңгейде","Молекулалық деңгейде"]],
+        [39,"Эпидемиялық процестің екінші буыны:",["Қоздырғыштың берілу механизмі","Инфекция көзі","Қабылдағыш организм","Иммундық жүйе"]],
+        [40,"Қоздырғыштары абиотикалық орта объектілерінде локализацияланған аурулар:",["Сапроноздар","Антропоноздар","Зооноздар","Микоздар"]],
+        [41,"Инфекция көзі тек жануар болатын аурушаңдық:",["Зооноз","Антропоноз","Сапроноз","Нозокомиалды инфекция"]],
+        [42,"«Экзотикалық аурушаңдық» термині мынадай аурушаңдықты білдіреді:",["Берілген аумаққа тән емес, сырттан әкелінген ауру","Осы аумақта үнемі тіркелетін ауру","Маусымдық өршуі бар ауру","Бүкіл әлемге таралған ауру"]],
+        [43,"Жағдай-бақылау зерттеуінде адамдар популяциядан қалай таңдалады?",["Зерттелетін аурудың болуы («жағдай») немесе болмауы («бақылау») бойынша","Қауіп факторының болуы/болмауы бойынша","Тек жасы мен жынысы бойынша кездейсоқ","Тұрғылықты мекенжайы бойынша"]],
+        [44,"Нәжіс-ауыз арқылы берілу механизмінің факторлары:",["Су, тағам өнімдері, лас қолдар және тұрмыстық заттар","Ауа мен шаң","Қан құю және инъекциялар","Маса мен кененің шағуы"]],
+        [45,"Эндемиялық жұқпалы аурулар – бұл:",["Белгілі бір географиялық аумаққа тән және тұрақты тіркелетін аурулар","Тек шетелден әкелінетін аурулар","Тек аурухана ішінде жұғатын аурулар","Толығымен жойылған аурулар"]],
+        [46,"Тыныс алу жолдары инфекцияларының берілу механизмі:",["Аэрогенді (аспирациялық)","Нәжіс-ауыз","Трансмиссивті","Жанасу (контактілі)"]],
+        [47,"Аурудың құрылымы:",["Жалпы сырқаттанушылықтағы жекелеген ауру түрлерінің үлес салмағы (%)","100 000 халыққа шаққандағы ауру жиілігі","Инкубациялық кезеңнің ұзақтығы","Қайтыс болғандардың саны"]],
+        [48,"Когорттық зерттеулер неге негізделіп жүргізіледі?",["Қауіп факторына ұшыраған және ұшырамаған топтарды уақыт өте келе бақылауға","Тек бір науқастың ауру тарихын талдауға","Науқастар мен сау адамдардың өткен өмірін салыстыруға","Жаңа дәріні кездейсоқ бөлу арқылы сынауға"]],
+        [49,"Когорттық зерттеулерден басқа себеп-салдар байланысын орнату үшін қолданылады:",["Рандомизацияланған бақыланатын зерттеулер (РБЗ) және «жағдай-бақылау»","Тек сипаттамалық жағдайлар сериясы","Тек көлденең скрининг","Тек сарапшылардың пікірі"]],
+        [50,"«Жұптық зерттеу» термині нені білдіреді?",["Негізгі топтағы әрбір қатысушыға ұқсас белгілері бар бақылау тобынан жұп таңдау","Тек ерлі-зайыптыларды зерттеу","Екі дәрігердің бірлескен зерттеуі","Екі ауруханада бірдей зерттеу жүргізу"]],
+        [51,"«Параллель топтарды салыстыру» термині:",["Әр топ бір мезгілде тек өзіне тағайындалған емді (немесе плацебоны) алып салыстырылады","Бір топ кезекпен екі түрлі дәрі қабылдайды","Мұрағаттық деректерді салыстыру","Бақылау тобынсыз зерттеу"]],
+        [52,"«Қималы (перекрестное) топтарды салыстыру» термині:",["Әрбір қатысушы ретімен әуелі бір емді, «тазару» кезеңінен соң екінші емді қабылдайды","Топтар тек бір ғана препарат қабылдайды","Бір мезетте таралуды өлшеу","Зерттеуден шыққан науқастарды қайта қосу"]],
+        [53,"«Түпнұсқа (оригинальное) зерттеу»:",["Авторлардың өздері тікелей жинаған бастапқы деректерге негізделген алғашқы зерттеу","Бұрын жарияланған мақалаларға шолу","Оқулықтан алынған теория","Клиникалық хаттаманы аудару"]],
+        [54,"Қандай шарт жүйелі қателіктің мүмкіндігін жояды?",["Зерттеу дизайнын дұрыс жоспарлау, рандомизация және соқыр әдісті қолдану","Таңдама көлемін шексіз ұлғайту","Тек бір ауруханада зерттеу жүргізу","Теріс нәтижелерді алып тастау"]],
+        [55,"Когорттық зерттеулер қандай жүйелі қателікке көп ұшырайды?",["Бақылаудан шығып кету қателігі (attrition bias)","Еске түсіру қателігі (recall bias)","Рандомизация қателігі","Жариялау қателігі"]],
+        [56,"Бақылаумен салыстыру (жағдай-бақылау) зерттеулеріне ең сезімтал қателік:",["Еске түсіру (recall bias) және іріктеу (selection bias) қателігі","Бақылаудан шығып кету қателігі","Плацебо әсері","Техникалық ақау"]],
+        [57,"Неліктен таңдама көлемі зерттеуді бастамас бұрын анықталады?",["Статистикалық қуаттылықты қамтамасыз ету және кездейсоқ қателіктерді азайту үшін","Зерттеуді барынша арзандату үшін","Тек мақаланың көлемін арттыру үшін","Бақылау тобын алып тастау үшін"]],
+        [58,"«Таңдау (выборка)» дегеніміз:",["Бас жиынтықтан белгілі бір ережемен іріктеліп алынған репрезентативті бөлік","Бүкіл әлем халқы","Тек ауруханадан шыққан науқастар","Қолданылатын дәрілер тізімі"]],
+        [59,"Пациенттер тобында бақылау ұзақтығын дұрыс анықтау неге маңызды?",["Клиникалық нәтижелердің дамуына жеткілікті уақыт болуы үшін","Зерттеуді тезірек аяқтау үшін","Пациенттер санын азайту үшін","Статистикалық кестелерді толтыру үшін"]],
+        [60,"Зерттеуден пациенттердің шығуына не себеп болуы мүмкін?",["Жағымсыз әсерлер, келісімін қайтарып алу, көшу, сауығу немесе қайтыс болу","Тек дәрігердің демалысқа шығуы","Тек ауа райының өзгеруі","Пациенттердің шығуы мүмкін емес"]],
+        [61,"Зерттеуден пациенттердің шығу себептері (2-нұсқа):",["Препараттың жағымсыз әсері, емнің тиімсіздігі, бас тарту немесе байланыстың үзілуі","Статистикалық бағдарламаның істен шығуы","Зерттеу тақырыбының өзгеруі","Аурухана атауының ауысуы"]],
+        [62,"Ғылыми зерттеу неден басталады?",["Зерттеу сұрағын және гипотезасын нақты тұжырымдаудан","Мақаланы баспаға жіберуден","Статистикалық өңдеуден","Пациенттерге дәрі таратудан"]],
+        [63,"Мета-талдау не үшін пайдаланылады?",["Бір тақырыптағы бірнеше тәуелсіз зерттеу нәтижелерін біріктіріп статистикалық талдау үшін","Тек бір клиникалық жағдайды зерттеу үшін","Оқулық анықтамаларын жинау үшін","Сарапшылардың ауызша пікірлері үшін"]],
+        [64,"Бастапқы зерттеулерге қайсысы жатады?",["РБЗ, когорттық, «жағдай-бақылау» және көлденең зерттеулер","Жүйелі шолулар мен мета-талдаулар","Клиникалық нұсқаулықтар мен хаттамалар","Әдебиеттік шолулар"]],
+        [65,"Когорттық зерттеулер не үшін қолданылады?",["Себеп-салдар байланысын, инциденттілікті және салыстырмалы қауіпті (RR) анықтау үшін","Сирек ауруларды жылдам зерттеу үшін","Бір сәттік таралу деңгейін өлшеу үшін","Дәрінің химиялық құрамын анықтау үшін"]],
+        [66,"Эпидемиология жалпы медицина ғылымы ретінде зерттейді:",["Популяциядағы жұқпалы және жұқпалы емес аурулардың таралуын, себептері мен алдын алуын","Тек вирустардың генетикасын","Жедел жәрдем көліктерінің бағытын","Аспаптарды стерилизациялауды"]],
+        [67,"Эпидемиологиялық қадағалау жүйесі:",["Аурушаңдық пен факторлар туралы деректерді үздіксіз жинау, талдау және бағалау жүйесі","Салық органы","Науқастарды оқшаулау бөлмесі","Бір реттік анкеталық сауалнама"]],
+        [68,"Эпидемиологиялық зерттеулердегі қателер қандай болуы мүмкін?",["Кездейсоқ (random error) және жүйелі (systematic error / bias)","Грамматикалық және орфографиялық","Тек зертханалық","Тек қаржылық"]],
+        [69,"Пандемия дегеніміз:",["Көптеген елдерді, құрлықтарды немесе бүкіл әлемді қамтитын кең таралған эпидемия","Бір мектептегі өршу","Жекелеген ауру жағдайлары","Жануарлар арасындағы жаппай ауру"]],
+        [70,"Интенсивті сырқаттанушылық көрсеткіші:",["Белгілі бір халық санына (1000 немесе 100 000) шаққандағы ауру жиілігі","Бір аурудың үлес салмағы (%)","Төсек-орын саны","Дәрігерлер санының халыққа қатынасы"]],
+        [71,"Инфекция көзіне бағытталған шара:",["Науқастарды ерте анықтау, оқшаулау (госпитализация) және емдеу","Халықты жаппай вакцинациялау","Ауыз суды хлорлау","Дезинфекция және желдету"]],
+        [72,"Инфекцияның берілу механизмі неге сәйкес келеді?",["Қоздырғыштың организмдегі негізгі локализациясына","Аурудың инкубациялық кезеңіне","Науқастың жасына","Жыл мезгіліне"]],
+        [73,"Эпидемиологиялық себептер бойынша ауруханаға жатқызу:",["Айналасындағыларға жұқтыру қаупін болдырмау мақсатында оқшаулау","Тек жағдай өте ауыр болғанда","Науқастың өз қалауы бойынша","Жоспарлы профилактикалық тексеру үшін"]],
+        [74,"Клиникалық көрсеткіштер бойынша госпитализацияға жатады:",["Ауыр және орташа ауыр ағым, асқынулар, қосалқы ауыр патология, ерте жастағы балалар","Жеңіл түрімен ауыратындар","Шетелден келген сау азаматтар","Профилактикалық екпе алатындар"]],
+        [75,"Белсенді иммунитетті құру үшін қолданылатын препарат:",["Вакцина (және анатоксин)","Иммуноглобулин","Иммундық сарысу","Антибиотик"]],
+        [76,"Аурудың қауіп факторлары туралы ақпарат іздеуге арналған ең дұрыс сұрақ:",["PICO (PECO) форматында құрылған нақты сұрақ","«Қандай дәрі ең арзан?»","«Аурудың тарихы қандай?»","«Бұл ауру қалай аталады?»"]],
+        [77,"Қазіргі ғылыми медициналық ақпарат көздері:",["Рецензияланатын журналдар, PubMed/MEDLINE, Cochrane Library, Scopus, клиникалық нұсқаулықтар","Әлеуметтік желілер мен жарнамалық буклеттер","Бұқаралық ақпарат құралдары","Жеке блогтар"]],
+        [78,"Түпнұсқа зерттеу деп аталады:",["Зерттеушілердің өздері алғаш рет жинаған бастапқы деректерге негізделген зерттеу","Жүйелі шолу","Оқу құралы немесе монография","Дәрілік заттың нұсқаулығы"]],
+        [79,"Ғылыми зерттеу нәтижелерін дәлелдеу деңгейі неге байланысты?",["Зерттеу дизайнына (әдіснамалық сапасына)","Автордың ғылыми атағына","Мақаланың бет санына","Қаржыландыру көлеміне"]],
+        [80,"Клиникалық сынақ дизайны болып табылады:",["Зерттеуді жүргізудің нақты құрылымы мен жоспары","Ғылыми мақаланың сыртқы безендірілуі","Ғимараттың сәулеттік жоспары","Дәрілік қораптың дизайны"]],
+        [81,"Обсервациялық зерттеу критерийі:",["Зерттеуші үдеріске араласпайды, тек табиғи жағдайда бақылайды және тіркейді","Зерттеуші ем немесе араласу тағайындайды","Міндетті түрде плацебо қолданылады","Міндетті түрде рандомизация жүргізіледі"]],
+        [82,"Зерттелетін объект қай зерттеулерде бақыланады?",["Обсервациялық зерттеулерде: когорттық, жағдай-бақылау, көлденең","Тек теориялық модельдеуде","Тек әдебиеттік шолуларда","Тек мета-талдауларда"]],
+        [83,"Плацебо – бұл:",["Белсенді фармакологиялық заты жоқ, бірақ сыртқы түрі мен дәмі зерттелетін дәріге ұқсас индифферентті зат","Жоғары тиімді антибиотик","Вакцинаның бір түрі","Жағымсыз әсері бар дәрі"]],
+        [84,"Клиникалық зерттеулердің алтын стандарты:",["Рандомизацияланған бақыланатын клиникалық зерттеу (РБЗ / RCT)","Жеке клиникалық жағдайды сипаттау","«Жағдай-бақылау» зерттеуі","Көлденең зерттеу"]],
+        [85,"Қазіргі заманғы дәрігер күнделікті тәжірибесінде ең алдымен негізделуі керек:",["Дәлелдемелі медицина деректеріне, жеке клиникалық тәжірибесіне және пациент құндылықтарына","Әріптестерінің ауызша кеңесіне","Фармацевтикалық өкілдердің ұсыныстарына","20 жыл бұрынғы оқулықтарға"]],
+        [86,"Ретроспективті эпидемиологиялық талдаудың ең маңызды міндеті:",["Сырқаттанушылық динамикасын, қауіп топтарын, уақыты мен аумақтарын анықтап, профилактика жоспарлау","Бір науқасқа дәрі тағайындау","Зертханалық талдау жүргізу","Шұғыл хабарлама толтыру"]],
+        [87,"«Экзотикалық аурушаңдық» термині анықтайды:",["Берілген аумаққа тән емес, басқа елдерден әкелінген ауру жағдайларын","Тұрақты жергілікті ауруларды","Қыс мезгіліндегі тұмауды","Балалар арасындағы ауруларды"]],
+        [88,"Антропоноздық инфекцияның көзі болып табылады:",["Ауру адам немесе қоздырғыш тасымалдаушы адам","Ауыл шаруашылығы жануарлары","Кеміргіштер","Топырақ пен су"]],
+        [89,"«Жағдай-бақылау» зерттеулерінің мақсаты:",["Ауруы бар және жоқ топтарда қауіп факторларын салыстырып, мүмкіндіктер қатынасын (OR) анықтау","Болашақтағы инциденттілікті тікелей өлшеу","Жаңа дәрінің дозасын анықтау","Халық санағын жүргізу"]],
+        [90,"Сипаттамалық-аналитикалық зерттеулерге мыналар жатады:",["Көлденең, когорттық және «жағдай-бақылау» зерттеулері","Тек РБЗ","Тек жануарларға жасалған эксперименттер","Тек микроскопия"]],
+        [91,"«Эпидемия» ұғымы мынаны білдіреді:",["Белгілі бір аумақта ауру деңгейінің спорадикалық деңгейден айтарлықтай артуы","Жекелеген сирек жағдайлар","Аурудың толық жойылуы","Бір отбасындағы ауру"]],
+        [92,"«Пандемия» ұғымы мынаны білдіреді:",["Бірнеше елдерді, құрлықтарды немесе бүкіл әлемді қамтитын жаппай эпидемия","Бір қаладағы өршу","Жергілікті тұрақты аурушаңдық","Ауруханаішілік өршу"]],
+        [93,"Ауру құрылымын зерттеу үшін қолданылатын көрсеткіш:",["Экстенсивті көрсеткіш (үлес салмағы, %)","Интенсивті көрсеткіш","Өлім-жітім коэффициенті","Стандартталған көрсеткіш"]],
+        [94,"Когортты эпидемиологиялық зерттеулер нені анықтау үшін жүргізіледі?",["Қауіп факторы мен ауру арасындағы байланысты, инциденттілікті және салыстырмалы қауіпті (RR)","Тек клиникалық белгілерді","Тек дәрінің бағасын","Өткен жылғы мұрағат санын"]],
+        [95,"Сипаттамалық эпидемиологиялық зерттеулерге жатады:",["Клиникалық жағдай, жағдайлар сериясы, экологиялық және көлденең зерттеулер","Рандомизацияланған бақыланатын зерттеулер","Мета-талдаулар","Екі жақты соқыр сынақтар"]],
+        [96,"Бақылау зерттеулері эксперименттік зерттеулерден немен ерекшеленеді?",["Зерттеушінің араласу тағайындамай, тек табиғи үдерісті бақылауымен","Міндетті рандомизация жүргізуімен","Тек плацебо қолдануымен","Ешқандай айырмашылығы жоқ"]],
+        [97,"5 жыл ішінде темекі шегетін және шекпейтін екі топты бақылап, өкпенің қатерлі ісігін тіркеу:",["Проспективті когорттық зерттеу","«Жағдай-бақылау» зерттеуі","Көлденең зерттеу","Рандомизацияланған бақыланатын зерттеу"]],
+        [98,"Рандомизацияның кепілдігі неде?",["Болжамдық факторлардың топтар арасында кездейсоқ әрі біркелкі бөлінуі және іріктеу қателігін жою","Барлық науқастардың 100% сауығуы","Зерттеу мерзімінің қысқаруы","Зерттеуден ешкімнің шықпауы"]],
+        [99,"Екі жақты соқыр клиникалық зерттеу схемасы:",["Пациент те, зерттеуші дәрігер де пациенттің қай топта екенін білмейді","Тек пациент білмейді","Екеуі де біледі","Тек статист білмейді"]],
+        [100,"Когорттық зерттеулерге қатысты әдіс:",["Аналитикалық обсервациялық (бақылау) әдіс","Эксперименттік араласу әдісі","Тек зертханалық әдіс","Мета-талдау әдісі"]],
+        [101,"Когорттық зерттеулердің бағыты:",["Себептен салдарға қарай бағытталған бақылау әдісі","Салдардан себепке қарай бағытталған әдіс","Рандомизацияланған эксперименттік әдіс","Бір сәттік скринингтік әдіс"]]
+      ],
+
+      'Биоэтика': [
+        [1,"Биоэтиканың ең дәл анықтамасы қандай?",["Биология мен медицина жетістіктеріне байланысты моральдық-этикалық және құқықтық мәселелерді зерттейтін пәнаралық ғылым","Тек қызметтік субординацияны реттейтін ережелер жиынтығы","Қаржылық-әкімшілік қызметті бақылайтын құқықтық пән","Зертханалық жануарлар тәжірибелерінің техникалық хаттамасы"]],
+        [2,"Т. Бичамп пен Дж. Чилдресс бойынша принципиализмнің төрт іргелі қағидасы:",["Автономияны құрметтеу, зиян тигізбеу, игілік жасау, әділеттілік","Патернализм, құпиялылық, кәсібилік, ынтымақтастық","Теңдік, бостандық, бауырластық, заңдылық","Шыншылдық, адалдық, мейірімділік, үнемділік"]],
+        [3,"Емделмейтін дертке шалдыққан адамның тез әрі ауыртпалықсыз өліміне әкелетін қасақана әрекет/әрекетсіздік:",["Эвтаназия","Паллиативтік седация","Ятрогения","Реанимациялық тоқтату"]],
+        [4,"ҚР Кодексінің 141-бабына сәйкес Қазақстанда эвтаназияның құқықтық мәртебесі:",["Заңмен толықтай тыйым салынған","Нотариалды өтініш бойынша рұқсат етіледі","Консилиум шешімімен пассивті түріне рұқсат етіледі","Онкологиялық науқастарға рұқсат етіледі"]],
+        [5,"1947 жылғы қай құжатта ерікті ақпараттандырылған келісім қағидасы алғаш рет тұжырымдалды?",["Нюрнберг кодексі","Хельсинки декларациясы","Женева декларациясы","Белмонт баяндамасы"]],
+        [6,"Адамдар қатысатын медициналық зерттеулер бойынша 1964 жылғы ДМҚ іргелі құжаты:",["Хельсинки декларациясы","Лиссабон декларациясы","Овьедо конвенциясы","Токио декларациясы"]],
+        [7,"CIOMS (2016) халықаралық этикалық нұсқаулықтары не үшін әзірленді?",["Хельсинки декларациясының қағидаттарын ресурстары шектеулі елдер мен осал топтарға қолдануды нақтылау үшін","Фармацевтикалық компаниялардың мүддесін қорғау үшін","Генетикалық зертханаларды лицензиялау үшін","Оқу бағдарламаларын біріздендіру үшін"]],
+        [8,"ҚР-да пациент құқықтарын, медициналық құпияны және биоэтика комитеттерін реттейтін негізгі құжат:",["«Халық денсаулығы және денсаулық сақтау жүйесі туралы» ҚР Кодексі","ҚР Еңбек кодексі","ҚР Кәсіпкерлік кодексі","«Тұтынушылардың құқықтарын қорғау туралы» Заң"]],
+        [9,"ҚР азаматы медициналық араласуға дербес келісім беруге неше жастан құқылы?",["18 жастан","14 жастан","16 жастан","21 жастан"]],
+        [10,"ҚР Кодексінің 228-бабына сәйкес биоэтика жөніндегі комиссиялардың деңгейлері:",["Орталық және жергілікті деңгейлер","Тек халықаралық және республикалық","Аудандық, облыстық және парламенттік","Тек жекеменшік клиникалар жанындағы"]],
+        [11,"Қазіргі клиникалық практикада «ятрогения» дегеніміз не?",["Медицина қызметкерлерінің әрекеті немесе сөзі салдарынан туындаған жағымсыз өзгеріс","Өз бетінше емделуден болған ауру","Тұқым қуалайтын генетикалық ауру","Ауруханаішілік инфекцияның алдын алу"]],
+        [12,"ҚР Кодексінің 273-бабына сәйкес «медициналық құпия» ұғымына не кіреді?",["Медициналық көмекке жүгіну фактісі, денсаулық жағдайы, диагноз және емдеуде алынған өзге мәліметтер","Тек диагноз бен дәрілер тізімі","Тек психиатриялық және жұқпалы аурулар","Тек жүргізілген оталар туралы ақпарат"]],
+        [13,"Ұрықта туа біткен кемістік анықталғанда жүктілікті тоқтату/жалғастыру туралы шешімді кім қабылдайды?",["Әйелдің өзі (хабардар етілген ерікті шешімі)","Тек ДКК","Тек күйеуі мен ата-анасы","Жергілікті биоэтика комиссиясы"]],
+        [14,"Биомедициналық зерттеуге қатысушы келісімін қай кезеңде қайтарып алуға құқылы?",["Кез келген кезеңде, себебін түсіндірместен және салдарсыз","Тек зерттеу басталғанға дейін","Зерттеушінің жазбаша рұқсатымен","Денсаулығы күрт нашарлағанда ғана"]],
+        [15,"Дәрігер–пациент қарым-қатынасының 4 моделін (инженерлік, патерналистік, әріптестік, келісімшарттық) ұсынған:",["Роберт Витч","Ван Ренсселер Поттер","Том Бичамп","Фриц Яр"]],
+        [16,"Дәрігер «қамқоршы» рөлінде болып, автономияны ескермей шешім қабылдайтын модель:",["Патерналистік модель","Инженерлік модель","Әріптестік модель","Келісімшарттық модель"]],
+        [17,"Дәрігер тек «бейтарап техникалық сарапшы» ретінде әрекет ететін модель:",["Инженерлік (техникалық) модель","Патерналистік модель","Әріптестік модель","Келісімшарттық модель"]],
+        [18,"«Primum non nocere» («Ең алдымен, зиян тигізбе») қағидасы кіммен байланысты?",["Гиппократ","Авиценна","Парацельс","Гален"]],
+        [19,"CIOMS (2016) бойынша биомедициналық зерттеулердің «осал қатысушылары»:",["Өз мүддесін толық қорғау қабілеті шектеулі тұлғалар (балалар, жүктілер, сотталғандар, т.б.)","Созылмалы ауруы бар ересектер","Медициналық білімі жоқ кез келген адам","Ақылы еріктілер"]],
+        [20,"ҚР Кодексінің 146-бабына сәйкес «суррогат ана болу»:",["Шарт бойынша ҚРТ қолданғаннан кейін баланы көтеріп босану және тапсырыс берушілерге беру","Жетім баланы асырап алу","Аналық жасушаны криоконсервациялау","Психологиялық қолдау көрсету"]],
+        [21,"Клиникалық зерттеуде елеулі жағымсыз құбылыс (СНЯ) туындаса, зерттеуші:",["Көмек көрсетіп, демеушіге және этикалық комиссияға шұғыл хабарлауы тиіс","Зерттеу аяқталғанша құпия сақтауы тиіс","Ешқайда хабарламауы тиіс","Тек қорытынды есепте көрсетуі тиіс"]],
+        [22,"«Медициналық инцидент» жағдайында дәрігер не істеуі тиіс?",["Қауіпсіздікті қамтамасыз етіп, инцидентті ашық тіркеуі және басшылыққа хабарлауы тиіс","Жасырып, құжаттаманы түзетуі тиіс","Пациентті себепсіз ауыстыруы тиіс","Пациент шағымданғанда ғана әрекет етуі тиіс"]],
+        [23,"ҚР Кодексінің 146-бабына сәйкес ҚРТ әдістерін пайдалануға кім құқылы?",["Некеде тұрған ерлі-зайыптылар, сондай-ақ некеде тұрмайтын әйелдер","Тек 5 жыл некеде тұрғандар","Тек 35 жасқа дейінгі әйелдер","Тек донорлар"]],
+        [24,"Пациенттің саналы шешім қабылдау қабілеті мен құқығын құрметтеу қағидаты:",["Автономияны құрметтеу","Патернализм","Әділеттілік","Зиян тигізбеу"]],
+        [25,"Медицина қызметкерін пациенттің мүддесіне сай әрекет етуге міндеттейтін қағидат:",["Игілік жасау (beneficence)","Құпиялылық","Автономия","Бейтараптық"]],
+        [26,"«Медициналық деонтология» дегеніміз не?",["Медицина қызметкерінің кәсіби борышы мен мінез-құлық нормалары туралы ілім","Ауруларды емдеу хаттамалары","Дәрілердің фармакологиялық әсері","Сақтандыру жүйесін басқару"]],
+        [27,"1927 жылы «биоэтика» терминін алғаш рет енгізген еуропалық ойшыл:",["Фриц Яр","Ван Ренсселер Поттер","Альберт Швейцер","Иммануил Кант"]],
+        [28,"Өзара сенімге, тең серіктестікке және бірлесіп шешім қабылдауға негізделген модель:",["Әріптестік (коллегиалды) модель","Патерналистік модель","Инженерлік модель","Авторитарлық модель"]],
+        [29,"ҚР Кодексінің 136-бабына сәйкес пациенттің араласудан бас тартуын қандай жағдайда құрметтеуге міндетті?",["Ықтимал салдарын түсіндіріп, бас тарту жазбаша ресімделгенде","Тек туыстары келіскенде","Өмірге қауіп төнбегенде ғана","Сот шешімінен кейін"]],
+        [30,"Әрекетке қабілетті пациент туыстарына диагнозын айтпауды өтінсе, дәрігер:",["Медициналық құпияны сақтап, ақпаратты жарияламауы тиіс","Жақын туыстарына міндетті түрде айтуы тиіс","Тек жұбайына айтуы тиіс","Бөлім меңгерушісінің рұқсатымен айтуы тиіс"]],
+        [31,"Денсаулық сақтау саласындағы «кемсітушілік»:",["Тегі, мәртебесі, жынысы, нәсілі, діні немесе ауруына байланысты құқықтарды шектеу","Науқастарды басымдықпен сұрыптау (триаж)","Ақылы қызмет прейскуранты","Жұқпалы науқасты оқшаулау"]],
+        [32,"Кім «биомедициналық зерттеуге қатысушы» болып саналады?",["Тікелей араласуға, бақылауға немесе деректері мен үлгілерін жинауға тартылатын тірі адам","Демеуші ұйымның өкілі","Хаттаманы жазған дәрігер","Нәтижені бағалайтын статист"]],
+        [33,"ҚР Кодексінің 134-бабына сәйкес пациентке кепілдендірілген құқық:",["Емдеу әдістері мен баламалары туралы толық ақпарат алу және таңдауға қатысу","Хаттамада жоқ дәріні міндеттеу","Тексерусіз диагноз қойдыру","Шетелде тегін емделу"]],
+        [34,"Қандай әрекет құпиялылықты бұзу болып табылады?",["Келісімсіз диагнозды бөгде адамдарға, әлеуметтік желілерге жария ету","Әріптестермен консилиумда талқылау","Қауіпті инфекция туралы СЭҚ-қа хабарлау","Пациенттің өзіне көшірме беру"]],
+        [35,"Клиникалық медицинада «этикалық дилемма»:",["Екі немесе одан да көп моральдық қағидаттар өзара қайшы келіп, күрделі таңдау туындауы","Диагноз қоюдағы техникалық қиындық","Дәрілердің жетіспеушілігі","Еңбек дауы"]],
+        [36,"Биоэтиканың негізгі мақсаты:",["Ғылыми-техникалық прогресс жағдайында адам өмірін, қадір-қасиеті мен құқықтарын қорғау","Жаңа технологияларға тыйым салу","Нарықтық бағаны реттеу","Заңды моральмен алмастыру"]],
+        [37,"Пациенттің «жеке автономиясы»:",["Сыртқы қысымсыз, жеткілікті ақпарат негізінде дербес шешім қабылдау қабілеті мен құқығы","Дәрігер нұсқауын сөзсіз орындау","Ішкі тәртіпке бағынбау","Дәрігердің өз бетінше шешім қабылдауы"]],
+        [38,"ҚР Кодексінің 273-бабына сәйкес пациенттің келісімінсіз құпияны ашуға жол беріледі:",["Қауіпті аурулардың таралу қаупінде, сот/прокуратура/тергеу сұрауы бойынша","Жұмыс берушінің ауызша сұрауы бойынша","БАҚ сұрауы бойынша","Көршілер сұрағанда"]],
+        [39,"Жергілікті биоэтика комитетінің (ЖБК) негізгі функциясы:",["Қатысушылардың құқықтары мен қауіпсіздігін қорғау үшін тәуелсіз этикалық сараптама жүргізу","Гранттық қаражатты бөлу","Нәтижелерді журналда жариялау","Дәріні мемлекеттік тіркеу"]],
+        [40,"«Ақпараттандырылған келісім»:",["Мақсаты, қауіптері, пайдасы мен баламалары туралы толық ақпарат алғаннан кейінгі ерікті шешім","Араласудан кейін қол қойылатын құжат","Дәрігердің жоспарды біржақты хабарлауы","Қаржылық келісімшарт"]],
+        [41,"Белсенді және пассивті эвтаназияның айырмашылығы:",["Белсенді — тікелей өлімге әкелетін әрекет; пассивті — өмірді қолдайтын емді тоқтату","Белсенді келісіммен, пассивті келісімсіз","Белсенді стационарда, пассивті үйде","Айырмашылық жоқ"]],
+        [42,"Өмірлік функцияларды қолдауды қасақана тоқтату арқылы жасалатын эвтаназия:",["Пассивті эвтаназия","Белсенді эвтаназия","Еріксіз эвтаназия","Дәрігер көмектескен суицид"]],
+        [43,"Моральдық-этикалық реттеудің құқықтық реттеуден айырмашылығы:",["Ішкі ар-ождан мен кәсіби борышқа сүйенеді, ал құқық мемлекеттік мәжбүрлеуге негізделеді","Қылмыстық жазамен қамтамасыз етіледі","Тек жеке клиникаларға қолданылады","Ешқашан жазылмайды"]],
+        [44,"Тапшы медициналық ресурстарды бөлу кезінде айқындаушы қағидат:",["Әділеттілік қағидаты","Құпиялылық қағидаты","Шыншылдық қағидаты","Патернализм қағидаты"]],
+        [45,"Кәмелетке толмаған (18 жасқа толмаған) тұлғаға жоспарлы араласуға келісімді кім береді?",["Заңды өкілдері (ата-анасы, қорғаншысы)","Тек емдеуші дәрігер","Мектеп директоры","Кез келген кәмелетке толған туысы"]],
+        [46,"Осал топтарды зерттеуге қосудың міндетті шарты (CIOMS):",["Зерттеу осы топқа тікелей бағытталуы, осал емес топта мүмкін болмауы, қауіп аз болуы","Жоғары сыйақы төлеу","Зерттеушінің жеке шешімі","Келісім талап етілмейді"]],
+        [47,"Қай санат өз бетінше заңды хабардар етілген келісім БЕРЕ АЛАДЫ?",["Созылмалы соматикалық ауруы бар, ақыл-есі сау, кәмелетке толған азаматтар","Кәмелетке толмаған балалар","Сот әрекетке қабілетсіз деп танығандар","Кома жағдайындағы пациенттер"]],
+        [48,"Биоэтика комиссиясы мыналардың қайсысын БАҒАЛАМАЙДЫ?",["Фармацевтикалық компанияның болашақ коммерциялық пайдасын","Қауіп пен пайданың арақатынасын","Ақпараттандырылған келісім сапасын","Деректер құпиялылығын қорғауды"]],
+        [49,"Паллиативтік медициналық көмектің басты мақсаты:",["Ауырсыну мен азапты жеңілдету арқылы өмір сапасын жақсарту","Өлімді жасанды жылдамдату","Өмірді шексіз ұзарту","Түбегейлі сауықтыру"]],
+        [50,"ҚР-да АИТВ-инфекциясы бар пациенттерге көмек көрсету қағидаты:",["Кемсітушілікке жол бермеу, құпиялылықты сақтау және тең көмек көрсету","Қоғамнан міндетті оқшаулау","Жұмыс орнына хабарлау","Тек ақылы көмек"]],
+        [51,"Клиникалық тәжірибеде ятрогенияға ЖАТПАЙТЫН жағдай:",["Дәрігерге жүгінбестен, аурудың табиғи ағымынан жағдайдың нашарлауы","Абайсыз сөзден невроздың дамуы","Қате дәріден аллергия","Асептика бұзылуынан асқыну"]],
+        [52,"Психогендік (ақпараттық) ятрогенияның мысалы:",["Диагнозды дөрекі хабарлаудан депрессия мен гипертониялық криз дамуы","Инъекциядан кейінгі абсцесс","Антибиотиктен дисбактериоз","Радиациялық әсер"]],
+        [53,"ҚР Кодексі бойынша «медициналық оқиға» (инцидент):",["Медициналық көмекпен байланысты зиян келтірген немесе зиян қаупін тудырған оқиға","Қасақана қылмыстық әрекет","Ғылыми конференция","Жоспарлы тексеру"]],
+        [54,"«Жеке тұлғаның автономиясын құрметтеу» принципі:",["Адамдарды дербес шешім қабылдауға қабілетті деп құрметтеу, осал топтарды қосымша қорғау","Барлығына бірдей доза тағайындау","Экономикалық тиімділікті арттыру","Тек оң нәтижені жариялау"]],
+        [55,"«Қайырымдылық» (beneficence) қағидаты:",["Қатысушылар үшін пайданы барынша арттыру және зиянды азайту","Ғылым мүддесін жеке адамнан жоғары қою","Бір әлеуметтік топтан іріктеу","Барлық зерттеуде плацебо қолдану"]],
+        [56,"«Әділеттілік» принципі:",["Ауыртпалықтар мен пайданы барлық топтар арасында кемсітусіз бөлу","Диагнозды жасыру","Бай науқастарға ғана көмек көрсету","Тек осал топтарды тарту"]],
+        [57,"Хабардар етілген келісімнің үш маңызды элементі:",["Ақпараттың толық ашылуы, түсіну және шешімнің еріктілігі","Нотариус, куәгерлер, сыйақы","Дәрігер қолы, мөр, туыстар рұқсаты","Құпиялылық, жылдамдық, формальдылық"]],
+        [58,"Ақпараттандырылған келісім туралы ДҰРЫС ЕМЕС тұжырым:",["Қол қойылған келісім қатысушыны зерттеуден шығу құқығынан айырады","Келісім рәсім басталғанға дейін алынады","Сұрақ қоюға уақыт беріледі","Ақпарат қарапайым тілде беріледі"]],
+        [59,"Клиникалық өлім:",["Қан айналымы мен тыныс тоқтаған, бірақ уақытылы реанимацияда қайтымды жағдай","Ми қыртысындағы қайтымсыз өзгеріс","Ағза трансплантациясына жеткілікті негіз","Ұзақ кома"]],
+        [60,"Биологиялық өлімді анықтаудың негізгі медициналық және заңдық өлшемі:",["Бүкіл бас миының қайтымсыз өлімі (ми өлімі)","Жүрек соғысының уақытша тоқтауы","Қарашықтың уақытша кеңеюі","Температураның төмендеуі"]],
+        [61,"ҚР Кодексінің 212-бабы бойынша қайтыс болғаннан кейінгі донорлық моделі:",["Келісім презумпциясы","Коммерциялық сатып алу","Толық тыйым салу","Тек сот шешімімен"]],
+        [62,"Адам гендік терапиясының негізгі талабы:",["Тек профилактикалық, диагностикалық, емдік мақсатта және ұрпақ геномын өзгертпей жүргізу","Репродуктивті клондауға рұқсат","Генетикалық ақпаратты жұмыс берушіге беру","Сыртқы келбетті жақсарту"]],
+        [63,"«Академиялық және ғылыми адалдық»:",["Деректерді бұрмаламау, плагиатқа жол бермеу, мүдделер қақтығысын ашу","Тек оң нәтижені жариялау","Қатыспаған басшыны тең автор ету","Бір мақаланы бірнеше журналға жіберу"]],
+        [64,"Эмбриондарды криоконсервациялау кезіндегі басты этикалық мәселе:",["Эмбрионның моральдық мәртебесі және артық эмбриондардың тағдыры","Электр энергиясын тұтыну","Жұмыс кестесін реттеу","Жүктілік мерзімін есептеу"]],
+        [65,"ҚР Кодексінің 209-бабы бойынша тірі донорлық шарты:",["18 жастан асқан, генетикалық байланысы/үйлесімділігі бар, нотариалды келісім, өтеусіз","Коммерциялық сатып алу шарты","Кәмелетке толмаған туыстың донорлығы","Тек ауызша келісім"]],
+        [66,"Болжамды генетикалық тестілеудің негізгі этикалық қаупі:",["Генетикалық кемсітушілік, стигматизация және психологиялық күйзеліс","Нәтиженің тым жылдам алынуы","Алдын алу мүмкіндігінің жойылуы","Дәрігер мамандығының жойылуы"]],
+        [67,"Клиникалық диагностикада жасанды интеллект (ИИ) енгізу проблемасы:",["Алгоритмдік бейтарапсыздық (bias), «қара жәшік», құпиялылық, жауапкершілік","Техниканың қымбаттығы","Интернеттің шектеулілігі","Құжат көлемінің артуы"]],
+        [68,"Ата-аналардың екпеден бас тартуына дәлелді медицинаның ұстанымы:",["Ата-ана автономиясы мен бала мүддесі/ұжымдық иммунитет қақтығысы; дәлелді түсіндіру керек","Ата-ана автономиясы әрқашан жоғары","Медициналық көмектен бас тарту керек","Этикалық маңызы жоқ"]],
+        [69,"Педиатрияда «ассент» (assent) ұғымы:",["Заңды келісім бере алмайтын баланың жасына сай ерікті мақұлдауы","Ата-ана келісімін алмастыратын құжат","Педиатрдың дербес шешімі","Балаларды зерттеуге тыйым салу"]],
+        [70,"Өте шала туған нәрестелер реанимациясындағы ең өткір дилемма:",["Өмірді сақтау мен болашақ өмір сапасы / ауыр мүгедектік қаупі арасындағы тепе-теңдік","Есім таңдау","Сүт немесе қоспа таңдау","Келушілер уақытын белгілеу"]],
+        [71,"«Мүдделер қақтығысының» мәні:",["Жеке (қаржылық) мүдденің кәсіби міндетке кері әсер ету қаупі","Екі дәрігердің ғылыми пікірталасы","Пациент пен туыс келіспеушілігі","Сақтандыру қорымен дау"]],
+        [72,"Соматикалық жасушалар мен ұрық желісі геномын редакциялаудың айырмашылығы:",["Соматикалық тек пациентке әсер етеді; ұрық желісі келесі ұрпаққа тұқым қуалайды","Соматикалыққа тыйым салынған","Ұрық желісі қауіпсіз","Айырмашылық жоқ"]],
+        [73,"Клиникалық медицинадағы «мүдделер қақтығысы»:",["Қосалқы мүдделердің негізгі кәсіби мүддеге негізсіз ықпал ету қаупі","Пациенттің емнен бас тартуы","Кадр тапшылығы","Жұмыс жүктемесінің артуы"]],
+        [74,"Ерікті эвтаназияны талдауда қандай қағидаттар қайшы келеді?",["Автономия мен азапты жеңілдету және өмірдің қасиеттілігі мен «зиян тигізбеу»","Құпиялылық пен шыншылдық","Ресурстарды үнемдеу","Академиялық адалдық"]],
+        [75,"Эмбриондарды криоконсервациялаумен байланысты негізгі дилемма:",["Артық эмбриондардың мәртебесі, жою, зерттеуге беру және ажырасу кезіндегі даулар","Жүктілікті бақылау жиілігі","Босану тәсілін таңдау","Санитарлық талаптар"]],
+        [76,"«Қосарланған әсер» (double effect) қағидаты:",["Негізгі мақсаты игілік болса, болжанған бірақ қалаусыз жанама зиянға қарамай ақталады","Бір мезгілде екі антибиотик тағайындау","Диагнозды екі рет растау","Екі тарапқа бірдей пайда"]],
+        [77,"Биомедициналық зерттеу жүргізу кезінде міндетті талап:",["Тәуелсіз этикалық комиссия мақұлдауы және ерікті ақпараттандырылған келісім","Нәтижелерді құпия сақтау","Ірі ақшалай сыйақы төлеу","Тек мемлекеттік ауруханада жүргізу"]],
+        [78,"Жағдай: Қан құюдан жазбаша бас тартқан ер адамға наркоз кезінде қан құю ұсынылды. Қай қағидатқа қайшы?",["Пациенттің автономиясын құрметтеу","Әділеттілік","Құпиялылық","Ғылыми адалдық"]],
+        [79,"Жағдай: АИТВ анықталған ер адам әйеліне айтпауды сұрайды. Қандай қағидаттар қақтығысы?",["Құпиялылық пен үшінші тұлғаға зиян тигізбеу","Әділеттілік пен адалдық","Патернализм мен инженерлік модель","Шыншылдық пен үнемділік"]],
+        [80,"Жағдай: Күйеуінің келісімінсіз генетикалық ерекшелігін әйеліне айтса, қай қағидат бұзылады?",["Құпиялылық және автономия","Әділеттілік","Игілік жасау","Зиян тигізбеу"]],
+        [81,"Жағдай: Хирург іште қалған тампонды жасырып, басқа сылтаумен қайта ота жасауды ұсынды. Қай қағидат бұзылды?",["Шыншылдық (адалдық) және автономия","Құпиялылық","Әділеттілік","Әріптестік ынтымақтастық"]],
+        [82,"Жағдай: IV саты өкпе обыры бар науқасқа дәрігер «жазыласыз» деп жалған жауап берді. Қай қағидат бұзылды?",["Шыншылдық және ақпарат алу (автономия)","Құпиялылық","Әділеттілік","Мүдделер қақтығысы"]],
+        [83,"Жағдай: Онколог диагнозды дәлізде бөгде адамдардың көзінше дөрекі хабарлады. Қай екі қағидат бұзылды?",["Құпиялылық және зиян тигізбеу (психогендік ятрогения)","Әділеттілік және адалдық","Автономия және үнемдеу","Патернализм және шыншылдық"]],
+        [84,"Жағдай: 78 жастағы науқасты «үмітсіз» деп қарамай, ауырсынуды басатын дәріні кешіктірді. Бұзылған қағидаттар:",["Игілік жасау, зиян тигізбеу және әділеттілік","Тек құпиялылық","Тек ғылыми адалдық","Мүдделер қақтығысы"]],
+        [85,"Жағдай: Мектеп аспазшысында белсенді туберкулез, бірақ ол СЭҚ-қа хабарламауды талап етеді. Негіздейтін қағидат:",["Қоғамға зиян тигізбеу және 273-бап нормасы","Пациент автономиясы","Коммерциялық құпия","Деректерді беруге тыйым салынған"]],
+        [86,"Жағдай: Меңгеруші квотаны ауыр науқастың орнына демеуші танысына берді. Бұзылған қағидат:",["Әділеттілік және мүдделер қақтығысына жол бермеу","Құпиялылық","Автономия","Шыншылдық"]],
+        [87,"Жағдай: Диагнозы бірдей екі науқастың байына толық, кедейіне шектеулі ем тағайындалды. Бұзылған қағидат:",["Әділеттілік (кемсітушілікке жол бермеу)","Құпиялылық","Автономия","Академиялық адалдық"]],
+        [88,"Жағдай: Дәрігер ота кезінде келісімсіз диссертациясына қосымша тін үлгісін алды. Бұзылған қағидат:",["Автономия және міндетті ақпараттандырылған келісім","Ресурстарды әділ бөлу","Тек құпиялылық","Бұзылмаған"]],
+        [89,"Жағдай: Коронарлы ангиография алдында дәрігер қауіптерді, баламаларды түсіндіріп қол қойғызды. Қолданылған қағидат:",["Автономияны құрметтеу","Патернализм","Әділеттілік","Қосарланған әсер"]],
+        [90,"Жағдай: Шоктағы 5 жасар балаға ата-анасымен байланыс болмағанда шұғыл ота жасалды. Уақытша қолданылмайтын ереже:",["Заңды өкілдерінен алдын ала келісім алу ережесі","Медициналық құпия","Зиян тигізбеу","Санитарлық ереже"]],
+        [91,"Жағдай: Жедел аппендициті бар 6 жасар баланың ата-анасы отадан бас тартты. Ата-ана автономиясын шектейтін қағидат:",["Игілік жасау (бала мүддесі) және зиян тигізбеу","Құпиялылық","Коммерциялық тиімділік","Ғылыми адалдық"]],
+        [92,"Жағдай: Әрекетке қабілетті әйелдің өтінішімен дәрігер диагнозын күйеуіне айтпады. Басшылыққа алған ереже:",["Құпиялылық және автономия","Патернализм","Қосарланған әсер","Триаж"]],
+        [93,"Жағдай: Дәрігер мессенджер чатына науқастың аты-жөні, ЖСН бар эпикриз фотосын салды. Бұзылған қағидат:",["Құпиялылық (дербес деректерді қорғау)","Әділеттілік","Игілік жасау","Шыншылдық"]],
+        [94,"Жағдай: Меңгеруші студенттерге емтихан жеңіл болады деп зерттеуге шақырды. Бұзылған талап:",["Еріктілік және осал топқа орынсыз ықпал етуге тыйым","Статистикалық өңдеу","Плацебо тобын құру","Құпиялылық"]],
+        [95,"Жағдай: Зерттеуші плацебо болуы мүмкін екенін айтпады және келісімнің 2-данасын бермеді. Бұзылған талаптар:",["Толық ақпарат беру (автономия) және қол қойылған данасын беру","Құпиялылық және әділ бөлу","Плагиатқа тыйым","Қаржыландыру ережесі"]],
+        [96,"Жағдай: Дәрігер сыйақы үшін қарсы айғағы бар науқастарды зерттеуге қосты. Бұл:",["Қаржылық мүдделер қақтығысы (зиян тигізбеуді бұзу)","Патернализм","Психогендік ятрогения","Келісім презумпциясы"]],
+        [97,"Жағдай: Ажырасқан ерлі-зайыптылар криоконсервіленген эмбриондар бойынша келісе алмады. Бұл қандай қақтығыс?",["Репродуктивті автономиялардың қақтығысы","Еңбек дауы","Құпиялылық қақтығысы","Қаржылық қақтығыс"]],
+        [98,"Жағдай: Медициналық себепсіз бала жынысын таңдау үшін ИГД сұралды. Бұзылған қағидат:",["Әділеттілік және кемсітушілікке жол бермеу","Құпиялылық","Шыншылдық","Ғылыми адалдық"]],
+        [99,"Жағдай: Ми өлімі анықталды, бірақ жұбайы донорлыққа қарсы. Үйлестірушілер не істеуі тиіс?",["Жұбайының жазбаша бас тартуын құрметтеп, ағзаны алмау","Қарсылығына қарамастан алу","Ақша ұсыну","Хабарламай алу"]],
+        [100,"Жағдай: Кардиолог қымбат түпнұсқа дәріні аналогтарды айтпай, компаниядан төлем алып жазды. Бұзылған нормалар:",["Мүдделер қақтығысы, игілік жасау, шыншылдық және автономия","Тек құпиялылық","Тек плагиатқа тыйым","Бұзылмаған"]]
+      ]
+    };
+
+    const LETTERS = ['A', 'B', 'C', 'D', 'E'];
+
+    // Fisher-Yates shuffle
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function buildQuestionObj(subject, tuple) {
+      const [id, q, opts, note] = tuple;
+      const correctText = opts[0];
+      const shuffledOpts = shuffle(opts);
+      return {
+        id,
+        subject,
+        question: q,
+        options: shuffledOpts,
+        correct: shuffledOpts.indexOf(correctText),
+        note: note || ''
+      };
+    }
+
+    // State
+    let currentQuestions = [];
+    let currentIndex = 0;
+    let score = 0;
+    let userAnswers = [];
+    let lastMistakes = [];
+
+    // DOM
+    const homeScreen = document.getElementById('homeScreen');
+    const quizScreen = document.getElementById('quizScreen');
+    const resultScreen = document.getElementById('resultScreen');
+    const headerStats = document.getElementById('headerStats');
+    const headerScore = document.getElementById('headerScore');
+
+    function showScreen(screen) {
+      homeScreen.classList.add('hidden');
+      quizScreen.classList.add('hidden');
+      resultScreen.classList.add('hidden');
+      screen.classList.remove('hidden');
+      headerStats.classList.toggle('hidden', screen !== quizScreen);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goHome() { showScreen(homeScreen); }
+
+    // Әр пәннен дәл 10 сұрақтан = 40 сұрақ
+    function startRandom40() {
+      let pool = [];
+      Object.entries(SUBJECTS).forEach(([subj, list]) => {
+        const picked = shuffle(list).slice(0, 10).map(item => buildQuestionObj(subj, item));
+        pool = pool.concat(picked);
+      });
+      currentQuestions = shuffle(pool);
+      document.getElementById('quizModeBadge').textContent = 'Кездейсоқ 40 сұрақ (әр пәннен 10)';
+      initRun();
+    }
+
+    function startSubject(subj, count) {
+      const list = SUBJECTS[subj] || [];
+      const selected = count > 0 ? shuffle(list).slice(0, count) : shuffle(list);
+      currentQuestions = selected.map(item => buildQuestionObj(subj, item));
+      document.getElementById('quizModeBadge').textContent =
+        count > 0 ? `${subj} • Кездейсоқ ${count}` : `${subj} • Барлығы (${list.length})`;
+      initRun();
+    }
+
+    function startErrorsQuiz() {
+      if (!lastMistakes.length) return;
+      currentQuestions = shuffle(lastMistakes.map(m => {
+        const q = m.question;
+        const correctText = q.options[q.correct];
+        const shuffledOpts = shuffle(q.options);
+        return { ...q, options: shuffledOpts, correct: shuffledOpts.indexOf(correctText) };
+      }));
+      document.getElementById('quizModeBadge').textContent = `Қатемен жұмыс (${currentQuestions.length})`;
+      initRun();
+    }
+
+    function initRun() {
+      currentIndex = 0;
+      score = 0;
+      userAnswers = [];
+      headerScore.textContent = '0';
+      document.getElementById('totalQuestionsNum').textContent = currentQuestions.length;
+      showScreen(quizScreen);
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const q = currentQuestions[currentIndex];
+      const total = currentQuestions.length;
+
+      document.getElementById('currentQuestionNum').textContent = currentIndex + 1;
+      document.getElementById('progressBar').style.width = `${(currentIndex / total) * 100}%`;
+      document.getElementById('questionSubject').textContent = `${q.subject} • №${q.id}`;
+      document.getElementById('questionText').textContent = q.question;
+
+      const fb = document.getElementById('questionFeedbackBadge');
+      fb.className = 'q-feedback-badge hidden';
+
+      const explain = document.getElementById('explainBox');
+      explain.classList.add('hidden');
+      explain.innerHTML = '';
+
+      const container = document.getElementById('optionsContainer');
+      container.innerHTML = '';
+
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'option-btn';
+        btn.innerHTML = `<span class="option-letter">${LETTERS[idx]}</span><span>${opt}</span>`;
+        btn.onclick = () => selectAnswer(idx);
+        container.appendChild(btn);
+      });
+
+      const nextBtn = document.getElementById('nextBtn');
+      nextBtn.disabled = true;
+      nextBtn.textContent = currentIndex === total - 1 ? 'Нәтижені көру →' : 'Келесі сұрақ →';
+    }
+
+    function selectAnswer(selectedIdx) {
+      const q = currentQuestions[currentIndex];
+      const isCorrect = selectedIdx === q.correct;
+      const btns = document.querySelectorAll('#optionsContainer .option-btn');
+
+      btns.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === q.correct) btn.classList.add('is-correct');
+        else if (idx === selectedIdx && !isCorrect) btn.classList.add('is-wrong');
+        else btn.classList.add('is-dim');
+      });
+
+      const fb = document.getElementById('questionFeedbackBadge');
+      fb.classList.remove('hidden');
+      if (isCorrect) {
+        score++;
+        headerScore.textContent = score;
+        fb.textContent = '✓ Дұрыс!';
+        fb.classList.add('fb-ok');
+      } else {
+        fb.textContent = '✗ Қате';
+        fb.classList.add('fb-bad');
+      }
+
+      if (q.note) {
+        const explain = document.getElementById('explainBox');
+        explain.innerHTML = `<strong>Түсініктеме / Формула:</strong> ${q.note}`;
+        explain.classList.remove('hidden');
+      }
+
+      userAnswers.push({ question: q, selectedIndex: selectedIdx, isCorrect });
+      document.getElementById('progressBar').style.width = `${((currentIndex + 1) / currentQuestions.length) * 100}%`;
+      document.getElementById('nextBtn').disabled = false;
+    }
+
+    function nextQuestion() {
+      if (currentIndex < currentQuestions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    function showResults() {
+      const total = currentQuestions.length;
+      const wrong = total - score;
+      const pct = Math.round((score / total) * 100);
+
+      document.getElementById('resScore').textContent = score;
+      document.getElementById('resWrong').textContent = wrong;
+      document.getElementById('resPercent').textContent = `${pct}%`;
+
+      const emoji = document.getElementById('resultEmoji');
+      const msg = document.getElementById('resultMessage');
+      if (pct >= 90) {
+        emoji.textContent = '🏆';
+        msg.textContent = 'Тамаша нәтиже! Сіз сессияға толық дайынсыз.';
+      } else if (pct >= 70) {
+        emoji.textContent = '👏';
+        msg.textContent = 'Жақсы нәтиже! Бірнеше қатені қайталап алсаңыз жеткілікті.';
+      } else if (pct >= 50) {
+        emoji.textContent = '📚';
+        msg.textContent = 'Орташа нәтиже. Қате жіберілген сұрақтарды қайталап шығыңыз.';
+      } else {
+        emoji.textContent = '💪';
+        msg.textContent = 'Қосымша дайындық қажет. «Қатемен жұмыс» режимін пайдаланыңыз.';
+      }
+
+      // Subject breakdown
+      const map = {};
+      userAnswers.forEach(a => {
+        const s = a.question.subject;
+        if (!map[s]) map[s] = { correct: 0, total: 0 };
+        map[s].total++;
+        if (a.isCorrect) map[s].correct++;
+      });
+
+      const statsEl = document.getElementById('subjectStatsContainer');
+      statsEl.innerHTML = '';
+      Object.entries(map).forEach(([subj, d]) => {
+        const p = Math.round((d.correct / d.total) * 100);
+        const color = p >= 80 ? '#10b981' : p >= 50 ? '#0d9488' : '#f43f5e';
+        const div = document.createElement('div');
+        div.className = 'subj-bar-item';
+        div.innerHTML = `
+          <div class="subj-bar-top">
+            <span>${subj}</span>
+            <span>${d.correct} / ${d.total} (${p}%)</span>
+          </div>
+          <div class="bar-bg">
+            <div class="bar-fg" style="width:${p}%;background:${color};"></div>
+          </div>
+        `;
+        statsEl.appendChild(div);
+      });
+
+      // Mistakes
+      lastMistakes = userAnswers.filter(a => !a.isCorrect);
+      const mistakesSec = document.getElementById('mistakesSection');
+      const mistakesList = document.getElementById('mistakesList');
+      const reviewBtn = document.getElementById('reviewErrorsBtn');
+
+      if (lastMistakes.length > 0) {
+        mistakesSec.classList.remove('hidden');
+        reviewBtn.classList.remove('hidden');
+        mistakesList.innerHTML = '';
+        lastMistakes.forEach(m => {
+          const item = document.createElement('div');
+          item.className = 'mistake-item';
+          item.innerHTML = `
+            <div class="mistake-meta">${m.question.subject} • №${m.question.id}</div>
+            <div class="mistake-q">${m.question.question}</div>
+            <div class="mistake-your"><b>Сіздің жауабыңыз:</b> ${LETTERS[m.selectedIndex]}) ${m.question.options[m.selectedIndex]}</div>
+            <div class="mistake-correct"><b>Дұрыс жауап:</b> ${LETTERS[m.question.correct]}) ${m.question.options[m.question.correct]}</div>
+            ${m.question.note ? `<div style="margin-top:4px;font-size:12px;color:var(--muted);">💡 ${m.question.note}</div>` : ''}
+          `;
+          mistakesList.appendChild(item);
+        });
+      } else {
+        mistakesSec.classList.add('hidden');
+        reviewBtn.classList.add('hidden');
+      }
+
+      showScreen(resultScreen);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !quizScreen.classList.contains('hidden')) {
+        const nextBtn = document.getElementById('nextBtn');
+        if (!nextBtn.disabled) nextQuestion();
+      }
+    });
+  </script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js')
+        .then(() => console.log('PWA offline mode ready'))
+        .catch(err => console.error('SW error:', err));
+    });
+  }
+</script>
+</body>
+</html>
